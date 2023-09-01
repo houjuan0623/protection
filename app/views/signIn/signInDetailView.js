@@ -1,0 +1,295 @@
+
+
+import React, { useEffect, useState } from 'react';
+import {
+    DeviceEventEmitter,
+    Image, Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    TouchableWithoutFeedback,
+    View,
+} from "react-native";
+import { StackActions, useNavigation, useRoute } from "@react-navigation/native";
+import { Images } from '../../constants/Images';
+import ImagePicker from 'react-native-image-crop-picker';
+import ImageMarker, { ImageFormat, Position } from 'react-native-image-marker';
+import Modal from "react-native-modal";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ImageView from "react-native-image-viewing";
+import moment from "moment";
+import { ApiPath, PostAxios, UploadFile } from "../../api/api";
+import Toast from '../../components/toast/Toast';
+
+const SignInDetailView = () => {
+
+    const navigation = useNavigation();
+    const route = useRoute();
+
+    const [remarks, setRemarks] = useState('');
+    const [imageSource, setImageSource] = useState('');
+    const [isShowModal, setIsShowModal] = useState(false);
+
+    const insets = useSafeAreaInsets();
+
+    useEffect(() => {
+        navigation.setOptions({
+            title: '网络安全等级保护测评活动监督平台',
+        });
+    }, [navigation]);
+
+    const uploadImage = async (fileUrl) => {
+        Toast.showLoading('正在上传图片...')
+        const formData = new FormData()
+        formData.append('file', {uri: fileUrl});
+        const res = await UploadFile({uri: fileUrl});
+        Toast.hide()
+        if (res.code === 200) {
+            const fileId = res.msg
+            return fileId
+        } else {
+            Toast.show('图片上传失败')
+        }
+    }
+
+    const onSignIn = async () => {
+        const fileUrl = imageSource.uri
+        if (!fileUrl) {
+            Toast.show('请先拍摄照片')
+            return
+        }
+        const fileId = await uploadImage(fileUrl)
+        let paramsData = route.params.paramsData
+        paramsData['signRemark'] = remarks
+        paramsData['signPhoto'] = fileId
+        Toast.showOnlyLoading()
+        const res = await PostAxios(ApiPath.projectSave, paramsData);
+        Toast.hide()
+        if (res.code === 200) {
+            Toast.show('签到成功')
+            DeviceEventEmitter.emit('refreshProjectList')
+            setTimeout(() => {
+                navigation.dispatch(StackActions.popToTop())
+            }, 1000)
+        }
+    }
+
+    const onCameraPhoto = () => {
+        ImagePicker.openCamera({
+            mediaType: 'photo',
+        }).then(image => {
+            console.log(image);
+
+            const options = {
+                scale: 1,
+                quality: 100,
+                // filename: 'test',
+                saveFormat: ImageFormat.png,
+                maxSize: 1000,
+                backgroundImage: {
+                    src: image.path,
+                },
+                watermarkTexts: [
+                    {
+                        text:`${moment().format('llll')}\n${route.params.paramsData.signAddress}\n${`被测单位: ${route.params.itemData.evaluatedUnitName}`}`,
+                        positionOptions: {
+                            position: Position.bottomLeft,
+                        },
+                        style: {
+                            color: '#FF6A08',
+                            // fontName: 'Arial',
+                            fontSize: Platform.OS === 'ios' ? 40 : 12,
+                            bold: true,
+                            // italic: true,
+                            // shadowStyle: {
+                            //     dx: 10.5,
+                            //     dy: 20.8,
+                            //     radius: 20.9,
+                            //     color: '#FF6A08AA',
+                            // },
+                        },
+                    },
+                ],
+            };
+            ImageMarker.markText(options).then((res) => {
+                console.log(res);
+                const fileUrl =  Platform.OS === 'android' ? `file://${res}` : res
+                setImageSource({uri: fileUrl});
+            
+            }).catch((err) => {
+                console.log(err);
+            });
+        });
+    };
+
+    const onDeleteImage = () => {
+        setImageSource('')
+    }
+
+    const onShowImage = () => {
+        if (imageSource) {
+            setIsShowModal(true)
+        }
+    }
+
+    const renderInfo = () => {
+        const typeIndex = route.params.typeIndex
+        let signInType = ''
+        if (typeIndex === 0) {
+            signInType = '首次会议'
+        } else if (typeIndex === 1) {
+            signInType = '实施签到'
+        } else if (typeIndex === 2) {
+            signInType = '末次会议'
+        }
+        return (
+            <View style={styles.infoContainer}>
+                <Text style={styles.sectionTitle}>
+                    签到信息
+                </Text>
+                {renderRow('签到类型', signInType)}
+                {renderRow('签到时间', moment().format('yyyy-MM-DD HH:mm'))}
+                {renderRow('签到地点', route.params.paramsData.signAddress)}
+            </View>
+        );
+    };
+
+    const renderRow = (title, value) => {
+        return (
+            <View style={styles.rowContainer}>
+                <Text style={styles.title}>
+                    {title}
+                </Text>
+                <Text style={[styles.title, {flex: 1, marginLeft: 45}]}>
+                    {value}
+                </Text>
+            </View>
+        );
+    };
+
+    const renderRemarks = () => {
+        return (
+            <TextInput
+                style={styles.remarks}
+                multiline={true}
+                placeholder={'签到备注'}
+                placeholderTextColor={'#999'}
+                value={remarks}
+                onChangeText={text => setRemarks(text)}
+            />
+        );
+    };
+
+    return (
+        <View style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+            <ScrollView>
+                {renderInfo()}
+                {renderRemarks()}
+                <View style={{marginLeft: 10, flexDirection: 'row'}}>
+                    <View>
+                        <TouchableWithoutFeedback onPress={onShowImage}>
+                            <View>
+                                <Image source={imageSource || (route.params.typeIndex === 0 ? Images.signIn_example_01 : Images.signIn_example_02)} style={{width: 180, height: 120}} resizeMode={'contain'}/>
+
+                                {
+                                    imageSource ?
+                                        <TouchableOpacity style={styles.closeContainer}
+                                                          hitSlop={{top: 10, left: 10, right: 10, bottom: 10}}
+                                                          onPress={onDeleteImage}
+                                        >
+                                            <Image source={Images.circle_close}/>
+                                            {/*<Text style={{fontSize: 15, color: '#fff', fontWeight: 'bold'}}>X</Text>*/}
+                                        </TouchableOpacity> : null
+                                }
+
+                            </View>
+                        </TouchableWithoutFeedback>
+                        <TouchableWithoutFeedback onPress={onCameraPhoto}>
+                            <View style={{backgroundColor: '#007AFF', justifyContent: 'center', alignItems: 'center',
+                                borderBottomLeftRadius: 8, borderBottomRightRadius: 8, paddingVertical: 10,
+                            }}>
+                                <Text style={{color: '#fff', fontSize: 16}}>
+                                    {imageSource ? '重新拍摄' : '拍摄'}
+                                </Text>
+                            </View>
+                        </TouchableWithoutFeedback>
+                    </View>
+
+                    <View style={{flex: 1}}/>
+                </View>
+                <Text style={{fontSize: 16, fontWeight: 'bold', color: '#FB3930', marginLeft: 10, marginTop: 12}}>
+                    {`1、需测评师本人手持工牌在被测单位的地标建筑物前拍照。\n2、如为启动会和末次会签到，照片需包含参会全体人员。`}
+                </Text>
+            </ScrollView>
+            <TouchableOpacity onPress={onSignIn}>
+                <View style={{marginVertical: 20, marginHorizontal: 10, height: 45, backgroundColor: '#1E67A7',
+                    justifyContent: 'center', alignItems: 'center', borderRadius: 8,
+                }}>
+                    <Text style={{color: '#fff', fontSize: 18}}>
+                        提交
+                    </Text>
+                </View>
+            </TouchableOpacity>
+
+            <ImageView
+                images={[imageSource]}
+                imageIndex={0}
+                visible={isShowModal}
+                onRequestClose={() => setIsShowModal(false)}
+            />
+
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    infoContainer: {
+        backgroundColor: '#fff',
+        margin: 10,
+        padding: 15,
+        borderRadius: 4,
+    },
+
+    sectionTitle: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: '#000',
+    },
+
+    rowContainer: {
+        flexDirection: 'row',
+        marginTop: 15,
+    },
+
+    title: {
+        fontSize: 14,
+        color: '#666',
+    },
+
+    remarks: {
+        padding: 15,
+        paddingTop: 15,
+        margin: 10,
+        height: 150,
+        borderRadius: 4,
+        backgroundColor: '#fff',
+        color: '#333',
+        fontSize: 16,
+        textAlignVertical: 'top',
+    },
+
+    closeContainer: {
+        position: 'absolute',
+        // backgroundColor: '#FF6A08',
+        // borderRadius: 10,
+        // width: 20,
+        // height: 20,
+        right: -5,
+        top: 0,
+        // justifyContent: 'center',
+        // alignItems: 'center',
+    },
+});
+export default SignInDetailView;

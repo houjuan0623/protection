@@ -1,0 +1,62 @@
+{
+  "name": "GradeProtection",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "test": "jest",
+    "lint": "eslint .",
+    "apk": "cd android && ./gradlew assembleRelease && cd .."
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^1.19.1",
+    "@react-native-community/datetimepicker": "^7.4.1",
+    "@react-navigation/bottom-tabs": "^6.5.8",
+    "@react-navigation/elements": "^1.3.18",
+    "@react-navigation/native": "^6.1.7",
+    "@react-navigation/stack": "^6.3.17",
+    "axios": "^1.4.0",
+    "ejson": "^2.2.3",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.4",
+    "prop-types": "^15.8.1",
+    "react": "17.0.2",
+    "react-native": "0.68.2",
+    "react-native-amap-geolocation": "./local_modules/react-native-amap-geolocation",
+    "react-native-amap3d": "./local_modules/react-native-amap3d",
+    "react-native-background-timer": "^2.4.1",
+    "react-native-easy-toast": "^2.3.0",
+    "react-native-gesture-handler": "2.4.2",
+    "react-native-gifted-charts": "^1.3.2",
+    "react-native-image-crop-picker": "RocketChat/react-native-image-crop-picker",
+    "react-native-image-marker": "^1.1.0",
+    "react-native-image-viewing": "^0.2.2",
+    "react-native-linear-gradient": "^2.8.1",
+    "react-native-modal": "^13.0.1",
+    "react-native-pager-view": "^6.2.0",
+    "react-native-root-siblings": "^4.1.1",
+    "react-native-safe-area-context": "^4.7.1",
+    "react-native-screens": "^3.23.0",
+    "react-native-svg": "^13.10.0",
+    "react-native-tab-view": "^3.5.2",
+    "react-redux": "^8.1.2",
+    "redux": "^4.2.1",
+    "redux-immutable-state-invariant": "^2.1.0",
+    "redux-saga": "^1.2.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.9",
+    "@babel/runtime": "^7.12.5",
+    "@react-native-community/eslint-config": "^2.0.0",
+    "babel-jest": "^26.6.3",
+    "eslint": "^7.32.0",
+    "jest": "^26.6.3",
+    "metro-react-native-babel-preset": "^0.67.0",
+    "react-test-renderer": "17.0.2"
+  },
+  "jest": {
+    "preset": "react-native"
+  }
+}
