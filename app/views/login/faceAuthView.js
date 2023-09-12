@@ -12,11 +12,12 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
-import { ApiPath, PostAxios } from '../../api/api';
+import { ApiPath, GetAxios, PostAxios } from '../../api/api';
 import Toast from '../../components/toast/Toast';
 import Modal from 'react-native-modal';
 import { Images } from '../../constants/Images';
-import { setToken } from "../../storage";
+import { setIsLogin, setToken } from "../../storage";
+import { resetTabbar } from '../../../RootNavigation';
 
 const FaceAuthView = () => {
 
@@ -62,17 +63,15 @@ const FaceAuthView = () => {
 
         try {
             Toast.showOnlyLoading();
-            const res = await PostAxios(ApiPath.verifyFace, {
+            const res = await GetAxios(ApiPath.getRegisterCertifyId, {
                 certName: certName,
                 certNo: certNo,
                 metaInfo: typeof metaInfo === 'string' ? metaInfo : JSON.stringify(metaInfo),
             });
             Toast.hide();
-            const body = res.msg.body || {};
 
-            if (body.code === '200') {
-                const resultObject = body.resultObject || {};
-                const certifyId = resultObject.certifyId;
+            if (res.code === 200) {
+                const certifyId = res.data;
                 console.log(certifyId);
                 const authRes = await faceVerifyWithCertifyId(certifyId);
                 console.log(authRes);
@@ -84,27 +83,25 @@ const FaceAuthView = () => {
                  *     ZIMTIMEError        = 2003,    //设备时间设置不对
                  *     ZIMResponseFail     = 2006     //服务端validate失败(人脸比对失败或者证件宝OCR/质量检测失败)[zim不会弹框处理]
                  */
-                if (authRes.code === 1000) {
-                    authSuccess();
-                } else if (authRes.code === 2006) {
+
+               if (authRes.code === 1000 || authRes.code === 2006) {
                     Toast.showLoading('',{showText: false, showLoading: true});
-                    const getVerifyInfo = await PostAxios(ApiPath.getVerifyInfo, {certifyId: certifyId});
+                    const res = await GetAxios(ApiPath.verifyCertifyId, {certifyId: certifyId});
                     Toast.hide();
-                    const body1 = getVerifyInfo.msg.body || {};
-                    if (body1.code === '200') {
-                        const resultObject1 = body1.resultObject || {};
-                        console.log(resultObject1);
-                        if (resultObject1.passed === 'F') {
+                    if (res.code === 200) {
+                        const data = res.data;
+                        console.log(data);
+                        if (data === 'T') {
                             authSuccess();
                         } else {
-                            Toast.showFail(authRes.title || '认证失败');
+                            Toast.showFail(res.msg || '认证失败');
                         }
                     }
                 } else {
                     Toast.showFail(authRes.title || '认证失败');
                 }
             } else {
-                // Toast.showFail(body.message || '认证失败');
+                // Toast.showFail(res.msg || '认证失败');
                 // Toast.showFail('姓名和身份证号不匹配');
                 setIsAuthSuccess(false);
                 setIsShowModal(true);
@@ -117,16 +114,17 @@ const FaceAuthView = () => {
     };
 
     const authSuccess = async () => {
-        await setToken('token');
+        await setIsLogin(true)
         // Toast.showSuccess('认证成功');
         setIsAuthSuccess(true);
         setIsShowModal(true);
         setTimeout(() => {
             setIsShowModal(false);
-            navigation.reset({
-                index: 0,
-                routes: [{ name: 'GP_tabBar' }],
-            });
+            resetTabbar()
+            // navigation.reset({
+            //     index: 0,
+            //     routes: [{ name: 'GP_tabBar' }],
+            // });
         }, 1500);
     };
 
@@ -192,7 +190,7 @@ const FaceAuthView = () => {
                                     实名认证失败
                                 </Text>
                                 <Text style={styles.modalSubtitle}>
-                                    与备案身份信息不一致，请重新验证
+                                    与备案身份信息不一致
                                 </Text>
                                 <View style={styles.modalLine}/>
                                 <TouchableWithoutFeedback onPress={() => setIsShowModal(false)}>

@@ -28,15 +28,15 @@ import * as AmapGeolocation from 'react-native-amap-geolocation';
 import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
 import Toast from '../../components/toast/Toast';
 import { ApiPath, PostAxios } from '../../api/api';
-import { setMockEnable } from "../../../local_modules/react-native-amap-geolocation/src";
 
 
-const SignInView = () => {
+const SignInView = (props) => {
 
     const navigation = useNavigation();
     const route = useRoute();
-    const itemData = route.params.itemData;
-
+ 
+    const itemData = props.paramsData.itemData;
+    // const itemData = {}
     const [typeSelectedIndex, setTypeSelectedIndex] = useState(0);
 
     const now = new Date().getTime() + 1000;
@@ -99,9 +99,9 @@ const SignInView = () => {
                     setMyLocation(location);
                     mapViewRef.current?.moveCamera({target: location}, 100);
                 }
-                if (location.errorInfo) {
-                    Toast.show(location.errorInfo || '定位出错');
-                }
+                // if (location.errorInfo) {
+                //     Toast.show(location.errorInfo || '定位出错');
+                // }
             });
         };
         initKey();
@@ -397,6 +397,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: 40,
+        paddingBottom: 20
     },
 
     signInBg: {

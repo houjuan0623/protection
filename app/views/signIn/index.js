@@ -72,10 +72,10 @@ const SignInListView = () => {
                 if (status === 1) {
                     setData(res.data || []);
                 } else if (status === 9) {
-                    setData1(res.data1 || []);
+                    setData1(res.data || []);
                 }
             } else {
-                Toast.show(res.msg);
+                // Toast.show(res.msg);
             }
         } catch (e) {
             setRefreshing(false)
@@ -84,7 +84,8 @@ const SignInListView = () => {
     }
 
     const onSignIn = (dict) => {
-        navigation.navigate('GP_signInView', {
+        
+        navigation.navigate('GP_signInTabbar', { // GP_signInView
            itemData: dict
         });
     };
@@ -152,9 +153,13 @@ const SignInListView = () => {
 
     const renderEmpty = () => {
         return (
-            <View style={{flex: 1, marginTop: 200, justifyContent: 'center', alignItems: 'center'}}>
-                <Text>
-                    暂无数据
+            <View style={{flex: 1, marginTop: 100, justifyContent: 'center', alignItems: 'center'}}>
+                <Image source={Images.empty_nodata}/>
+                <Text style={{marginTop: 38, fontSize: 16, color: '#333'}}>
+                    暂无项目
+                </Text>
+                <Text style={{fontSize: 14, color: '#666', marginTop: 10}}>
+                  当前账户没有进行中的项目！
                 </Text>
             </View>
         )
@@ -162,7 +167,22 @@ const SignInListView = () => {
 
     return (
         <View style={{flex: 1, backgroundColor: '#F5F5F5'}}>
-            <TabView
+            <Text style={{marginLeft: 10, marginTop: 16, fontSize: 16, color: '#333', fontWeight: '500'}}>
+              进行中项目列表
+            </Text>
+            <FlatList
+                keyExtractor={(item, i) => i.toString()}
+                data={data}
+                renderItem={renderItem}
+                refreshing={refreshing}
+                onRefresh={() => {
+                    // setStatus(1)
+                    setRefreshing(true)
+                    fetchData()
+                }}
+                ListEmptyComponent={() => renderEmpty()}
+            />
+            {/* <TabView
                 onIndexChange={onHandleIndexChange}
                 navigationState={{index, routes}}
                 renderScene={SceneMap({
@@ -206,7 +226,7 @@ const SignInListView = () => {
                         )}
                     />
                }
-            />
+            /> */}
 
         </View>
     );
@@ -219,7 +239,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         borderRadius: 5,
         marginHorizontal: 10,
-        marginVertical: 10,
+        marginTop: 10,
         paddingHorizontal: 10,
         paddingTop: 15,
     },

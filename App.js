@@ -7,7 +7,6 @@
  */
 
 import React, { useEffect } from 'react';
-import type {Node} from 'react';
 import {
     Platform,
     SafeAreaView,
@@ -22,7 +21,7 @@ import * as OnePass from './AliyunTools';
 
 RNScreens.enableScreens();
 
-const App: () => Node = () => {
+const App = () => {
 
     useEffect(() => {
         AMapSdk.init(
@@ -52,8 +51,8 @@ const App: () => Node = () => {
             <SafeAreaView style={{flex: 1, backgroundColor: '#fff'}}>
                 <StatusBar
                     barStyle={'dark-content'}
-                    translucent={false}
-                    backgroundColor={'#fff'}
+                    translucent={Platform.OS === 'android'}
+                    backgroundColor={Platform.OS === 'android' ? 'transparent' : '#fff'}
                 />
                 <AppContainer/>
             </SafeAreaView>

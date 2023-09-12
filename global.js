@@ -5,5 +5,4 @@ LogBox.ignoreLogs([
     'Warning: Failed prop type: Invalid prop `textStyle` of type `array` supplied to `Cell`'
 ])
 
-global.isLogin = false;
 

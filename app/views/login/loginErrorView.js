@@ -12,7 +12,10 @@ const LoginErrorView  = () => {
 
 
     useEffect(() => {
-        navigation.setOptions({title: ''})
+        navigation.setOptions({
+            title: '',
+            headerShadowVisible: false
+        })
     }, [navigation])
 
     return (
@@ -24,11 +27,12 @@ const LoginErrorView  = () => {
                 登录失败
             </Text>
             <Text style={{marginTop: 20, fontSize: 14, color: '#666', marginHorizontal: 30, lineHeight: 22}}>
-                当前手机号不在本平台用户列表中，请更换手机号进行登录
-                或联系支撑单位开通账号
+            当前手机号不在本平台用户列表中，请联系机构联络员进行核实。
             </Text>
-            <TouchableOpacity>
-                <View style={{marginTop: 50, marginHorizontal: 25, height: 45, backgroundColor: '#1E67A7',
+            <TouchableOpacity onPress={() => {
+                navigation.goBack()
+            }}>
+                <View style={{marginTop: 50, marginHorizontal: 25, height: 50, backgroundColor: '#1E67A7',
                     justifyContent: 'center', alignItems: 'center', borderRadius: 8
                 }}>
                     <Text style={{color: '#fff', fontSize: 18}}>

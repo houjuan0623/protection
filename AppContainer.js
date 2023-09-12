@@ -18,7 +18,9 @@ import FeedbackView from './app/views/feedback';
 import FeedbackListView from './app/views/feedback/feedbackList';
 import FeedbackDetailView from './app/views/feedback/feedbackDetail';
 import FeedbackAddView from './app/views/feedback/feedbackAdd';
-import { getToken } from './app/storage';
+import SignInStatistics from './app/views/signIn/signInStatistics';
+import SignInStatisticsDetail from './app/views/signIn/signInStatisticsDetail';
+import { navigationRef } from './RootNavigation';
 
 
 const Stack = createStackNavigator();
@@ -72,11 +74,61 @@ const TabComponent = () =>
         />
     </Tab.Navigator>;
 
+const SignInTab = createBottomTabNavigator();
+const SignInTabComponent = (props) => {
+    
+    return (
+        <SignInTab.Navigator screenOptions={{
+            tabBarActiveTintColor: '#1E67A7',
+            tabBarInactiveTintColor: '#757575',
+        }}>  
+        <Tab.Screen name={'GP_signInView'}
+                    options={{
+                        headerShown: false,
+                        tabBarLabel: '签到',
+                        tabBarIcon: ({ focused, color, size }) => (
+                            <Image source={focused ? Images.signin_selected : Images.signin_normal} />
+                        ),
+                    }}
+        >
+            {(p) => <SignInView {...p} paramsData={props.route.params}/>}
+        </Tab.Screen>
+        <Tab.Screen name={'GP_signInStatistics'}
+                    options={{
+                        headerShown: false,
+                        tabBarLabel: '统计',
+                        tabBarIcon: ({ focused, color, size }) => (
+                            <Image source={focused ? Images.signInStatistics_selected : Images.signInStatistics_normal}/>
+                        ),
+                    }}
+        >
+            {(p) => <SignInStatistics {...p} paramsData={props.route.params}/>}
+        </Tab.Screen>
+        </SignInTab.Navigator>
+    )
+};     
+
+const routeNameRef = React.createRef();
+
 const AppContainer = () => {
 
 
     return (
-        <NavigationContainer>
+        <NavigationContainer ref={navigationRef}
+            onReady={() => routeNameRef.current = navigationRef.current.getCurrentRoute().name}
+            onStateChange={() => {
+                const previousRouteName = routeNameRef.current
+                const currentRouteName = navigationRef.current.getCurrentRoute().name
+                console.log(`上一个路由： ${previousRouteName}`)
+                console.log(`当前路由： ${currentRouteName}`)
+                if (previousRouteName !== currentRouteName) {
+                  // Do something here with it
+                }
+            
+                // Save the current route name for later comparision
+                routeNameRef.current = currentRouteName
+            }}
+        >
             <Stack.Navigator screenOptions={{headerBackTitleVisible: false, headerTintColor: '#333'}}>
                 {/*<Stack.Screen options={{headerShown: false}} name={'GP_onPassLogin'} component={OnePassLogin}/>*/}
                 {/*<Stack.Screen options={{headerShown: false}} name={'GP_login'} component={LoginView}/>*/}
@@ -86,8 +138,12 @@ const AppContainer = () => {
                 <Stack.Screen name={'GP_faceAuthView'} component={FaceAuthView}/>
 
                 <Stack.Screen options={{headerShown: false}} name={'GP_tabBar'} component={TabComponent}/>
-                <Stack.Screen name={'GP_signInView'} component={SignInView}/>
+                {/* <Stack.Screen name={'GP_signInView'} component={SignInView}/> */}
+                <Stack.Screen options={{headerShown: true, title: '项目签到', headerBackImage: (props) => <Image source={Images.nav_back}/>}} name={'GP_signInTabbar'} component={SignInTabComponent}/>
+                
                 <Stack.Screen name={'GP_signInDetailView'} component={SignInDetailView}/>
+                <Stack.Screen name={'GP_signInStatisticsDetail'} component={SignInStatisticsDetail}/>
+
                 <Stack.Screen name={'GP_feedbackListView'} component={FeedbackListView}/>
                 <Stack.Screen name={'GP_feedbackDetailView'} component={FeedbackDetailView}/>
                 <Stack.Screen name={'GP_feedbackAddView'} component={FeedbackAddView}/>

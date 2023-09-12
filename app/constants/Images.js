@@ -27,4 +27,14 @@ export const Images = {
     auth_success: require('../static/images/auth_success.png'),
     circle_close: require('../static/images/circle_close.png'),
     addPicture: require('../static/images/addPicture.png'),
+    nav_back: require('../static/images/nav_back2.png'),
+
+    signin_normal: require('../static/images/signIn2_normal.png'),
+    signin_selected: require('../static/images/signIn2_selected.png'),
+    signInStatistics_normal: require('../static/images/signInStatistics_normal.png'),
+    signInStatistics_selected: require('../static/images/signInStatistics_selected.png'),
+    mine_top_bg: require('../static/images/mine_top_bg.png'),
+    empty_nodata: require('../static/images/empty_nodata.png'),
+    watermark_local: require('../static/images/watermark_local.png'),
+    watermark_company: require('../static/images/watermark_company.png'),
 }

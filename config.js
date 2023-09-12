@@ -15,3 +15,5 @@ export const RESET_ROOT_KEY = 'resetRoot';
 
 export const LOGIN_PHONE_KEY = 'loginPhone';
 export const LOGIN_TOKEN_KEY = 'loginToken';
+export const USER_INFO_KEY = 'userInfo';
+export const IS_LOGIN_KEY = 'isLogin';

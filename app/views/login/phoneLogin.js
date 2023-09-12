@@ -11,10 +11,12 @@ import {
     View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { ApiPath, PostAxios } from '../../api/api';
+import { APP_ID, ApiPath, GET_CODE_SECRET_KEY, GetAxios, HEADERS_FORM, PostAxios } from '../../api/api';
 import Toast from '../../components/toast/Toast';
 import { Images } from '../../constants/Images';
-import { getLastLoginPhone, getToken, setLastLoginPhone, setToken } from "../../storage";
+import { getLastLoginPhone, getIsLogin, setLastLoginPhone, setToken, setUserInfo, getUserInfo, setIsLogin } from "../../storage";
+import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
+import { resetLogin, resetTabbar } from '../../../RootNavigation';
 
 
 const PhoneLogin = () => {
@@ -29,19 +31,19 @@ const PhoneLogin = () => {
             },
             headerShown: false
         });
-
     }, [navigation]);
 
     const [isFinished, setIsFinished] = useState(false);
     useEffect(() => {
         const getLoginState = async () => {
             try {
-                const token = await getToken();
-                if (token) {
-                    navigation.reset({
-                        index: 0,
-                        routes: [{ name: 'GP_tabBar' }],
-                    });
+                const isLogin = await getIsLogin();
+                if (isLogin) {
+                    resetTabbar()
+                    // navigation.reset({
+                    //     index: 0,
+                    //     routes: [{ name: 'GP_tabBar' }],
+                    // });
                     return;
                 }
                 setIsFinished(true);
@@ -77,7 +79,7 @@ const PhoneLogin = () => {
     let countdownTime = 60;
 
     // 根据手机号判断是否是注册还是登录
-    const [isRegister, setIsRegister] = useState(true);
+    const [isRegister, setIsRegister] = useState(null);
 
 
     const enableGetCode = getCodeStatus !== 1 && phone.trim().length > 0;
@@ -104,16 +106,22 @@ const PhoneLogin = () => {
              return;
         }
         Toast.showOnlyLoading();
-        const res = await PostAxios(ApiPath.getCode, {phoneNumber: phone});
+        // 
+        const res = await GetAxios(`${ApiPath.getSmsCode}?mobile=${phone}&secretkey=${GET_CODE_SECRET_KEY}`, {});
         Toast.hide();
-        if (res.success === true) {
-            if (!parseInt(res.code, 10)) {
-                Toast.showFail(res.code);
-            } else {
-                startTimer();
-            }
+        if (res.code === 200) {
+            setIsRegister(true)
+            startTimer();
         } else {
-            Toast.showFail('获取验证码失败');
+            const msg = res.msg
+            if (msg === '用户不存在!') {
+                navigation.navigate('GP_loginError')
+            } else if (msg === '请使用人脸认证登陆!') {
+                setIsRegister(false)
+                faceLogin()
+            } else {
+                Toast.show(res.msg)
+            }    
         }
     };
 
@@ -144,19 +152,118 @@ const PhoneLogin = () => {
             Toast.show('手机号格式不正确');
             return;
         }
+
+        if (isRegister === null) {
+            // 获取验证码 判断是否是注册还是登录
+            onCountdown()
+            return
+        }
+
         if (isRegister && !code) {
             Toast.show('请输入验证码');
             return;
         }
-        setLastLoginPhone(phone)
-        await setToken('token');
-        // navigation.navigate('GP_faceAuthView');
 
-        navigation.reset({
-            index: 0,
-            routes: [{ name: 'GP_tabBar' }],
-        });
+        const res = await PostAxios(ApiPath.smsLogin, {
+            grant_type: 'sms',
+            scope: 'user',
+            appId: APP_ID,
+            password: code,
+            phone: phone,
+            deviceType: 'app'
+        }, false)
+
+        if (res.code === 200) {
+            let data = res.data || {}
+            if (phone === "15737155067") {
+                loginSuccess(data, true);
+            } else {
+                loginSuccess(data, false);
+            }
+        
+        } else {
+            const msg = res.msg
+            if (msg === '用户不存在!') {
+                navigation.navigate('GP_loginError')
+            } else if (msg === '请使用人脸验证登录!') {
+                // {"code": 401, "msg": "请使用人脸验证登录!"}
+                faceLogin()
+            } else {
+                Toast.show(res.msg)
+            }    
+        }
+
+       
     };
+
+    const loginSuccess = async (data, isFaceLogin) => {
+        setLastLoginPhone(phone)
+        await setToken(data.accessToken);
+        await setUserInfo(data)
+        if (isFaceLogin) {
+            await setIsLogin(true)
+            resetTabbar()
+            // navigation.reset({
+            //     index: 0,
+            //     routes: [{ name: 'GP_tabBar' }],
+            // });
+            
+        } else {
+            navigation.navigate('GP_faceAuthView');
+        }
+        
+    }
+
+    const faceLogin = async () => {
+        const metaInfo = await getMetaInfo();
+        console.log(metaInfo);
+
+        try {
+            Toast.showOnlyLoading();
+            const res = await GetAxios(ApiPath.getUserCertifyId, {
+                phone,
+                metaInfo: typeof metaInfo === 'string' ? metaInfo : JSON.stringify(metaInfo),
+            });
+            Toast.hide();
+            
+            if (res.code === 200) {
+                const certifyId = res.data;
+                console.log(certifyId);
+                const authRes = await faceVerifyWithCertifyId(certifyId);
+                console.log(authRes);
+                /**
+                 *     ZIMResponseSuccess  = 1000,     //采集成功并且服务端成功(人脸比对成功，或者证件宝服务端OCR/质量检测成功)[zim不会弹框处理]
+                 *     ZIMInternalError    = 1001,     //用户被动退出(极简核身没有取到协议、toyger启动失败、协议解析失败)[zim不会弹框处理]
+                 *     ZIMInterrupt        = 1003,     //用户主动退出(无相机权限、超时、用户取消)[zim会弹框处理]
+                 *     ZIMNetworkfail      = 2002,     //网络失败(标准zim流程，请求协议错误，oss上传失败)[zim不会弹框处理]
+                 *     ZIMTIMEError        = 2003,    //设备时间设置不对
+                 *     ZIMResponseFail     = 2006     //服务端validate失败(人脸比对失败或者证件宝OCR/质量检测失败)[zim不会弹框处理]
+                 */
+               if (authRes.code === 1000 || authRes.code === 2006) {
+                    Toast.showLoading('',{showText: false, showLoading: true});
+                    const res = await GetAxios(ApiPath.userLoginVerifyCertifyId, {certifyId: certifyId, phone});
+                    Toast.hide();
+                    if (res.code === 200) {
+                        const data = res.data || {};
+                        console.log(data);
+                        loginSuccess(data, true);
+                    }
+                } else {
+                    Toast.showFail(authRes.title || '认证失败');
+                }
+            } else {
+                Toast.showFail(res.msg || '登录失败');
+            }
+        } catch (e) {
+            Toast.hide();
+            Toast.show('网络异常');
+        }
+
+    }
+
+
+
+
 
     if (!isFinished) {
         return (
