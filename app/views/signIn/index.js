@@ -178,6 +178,9 @@ const SignInListView = () => {
                 onRefresh={() => {
                     // setStatus(1)
                     setRefreshing(true)
+                    setTimeout(() => {
+                        setRefreshing(false)
+                    }, 1000);
                     fetchData()
                 }}
                 ListEmptyComponent={() => renderEmpty()}

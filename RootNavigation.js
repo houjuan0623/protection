@@ -5,6 +5,7 @@
 
 import { createNavigationContainerRef } from '@react-navigation/native';
 import { StackActions } from '@react-navigation/native';
+import { setIsLogin, setToken } from './app/storage';
 
 export const navigationRef = createNavigationContainerRef()
 
@@ -29,7 +30,9 @@ export function resetTabbar() {
     }
 }
 
-export function resetLogin() {
+export async function resetLogin() {
+    await setIsLogin(false)
+    await setToken('')
     if (navigationRef.isReady()) {
 
         console.log(navigationRef)
@@ -39,7 +42,7 @@ export function resetLogin() {
         if (name === 'GP_phoneLoginView') {
             return
         }
-        navigationRef.reset({
+        navigationRef.current.reset({
             index: 0,
             routes: [{ name: 'GP_phoneLoginView' }],
        })

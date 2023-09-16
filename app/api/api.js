@@ -3,14 +3,20 @@ import Toast from "../components/toast/Toast";
 import { getToken, setIsLogin, setToken } from '../storage';
 import QS from 'qs';
 import { resetLogin } from '../../RootNavigation';
+// import https from 'https';
 
 export const GET_CODE_SECRET_KEY = `sds@%23@%23sfdsf.';;333sjduns`
 export const APP_ID = 'duchajigou'
 export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded'}
 
 
-const baseUrl = 'http://172.18.20.185:20001'
-const baseUrl1 = 'http://172.18.20.185:20001'
+// const baseUrl = ''
+const baseUrl = 'http://112.53.96.117:40001'
+// const baseUrl = 'http://172.18.20.185:20001'
+
+export const UPLOAD_BASE_URL = baseUrl;
+// export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002';
+export const IMAGE_BASE_URL = UPLOAD_BASE_URL + '/sys/minio/getfile';
 
 export const ApiPath = {
 
@@ -39,26 +45,43 @@ export const ApiPath = {
     getMycompany: baseUrl + '/microsys/sys/user/mycompany',
 
     
-    // 项目列表
-    queryPersonProjectList: baseUrl1 + '/gonganzyl/sys/appCheck/queryPersonProjectList',
+    // 项目列表 gonganlfy
+    queryPersonProjectList: baseUrl + '/gonganlfy/sys/appCheck/queryPersonProjectList',
     // 签到
-    projectSave: baseUrl1 + '/gonganzyl/sys/appCheck/save',
+    projectSave: baseUrl + '/gonganlfy/sys/appCheck/save',
     // 首页统计
-    homePageStatistics: baseUrl1 + '/gonganzyl/sys/appCheck/homePageStatistics',
+    homePageStatistics: baseUrl + '/gonganlfy/sys/appCheck/homePageStatistics',
     // 首页风险统计
-    riskStatistics: baseUrl1 + '/gonganzyl/sys/appCheck/riskStatistics',
+    riskStatistics: baseUrl + '/gonganlfy/sys/appCheck/riskStatistics',
     // 签到统计
-    queryClockStatistics: baseUrl1 + '/gonganzyl/sys/appCheck/queryClockStatistics',
+    queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
     // 签到详情
-    queryClockDetail: baseUrl1 + '/gonganzyl/sys/appCheck/queryClockDetail',
+    queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
 
+    //  // 项目列表 gonganzyl  
+    //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
+    //  // 签到
+    //  projectSave: baseUrl + '/gonganzyl/sys/appCheck/save',
+    //  // 首页统计
+    //  homePageStatistics: baseUrl + '/gonganzyl/sys/appCheck/homePageStatistics',
+    //  // 首页风险统计
+    //  riskStatistics: baseUrl + '/gonganzyl/sys/appCheck/riskStatistics',
+    //  // 签到统计
+    //  queryClockStatistics: baseUrl + '/gonganzyl/sys/appCheck/queryClockStatistics',
+    //  // 签到详情
+    //  queryClockDetail: baseUrl + '/gonganzyl/sys/appCheck/queryClockDetail',
+ 
 }
 
-export const BASE_URL = '';
-export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002';
-export const IMAGE_BASE_URL = 'http://172.18.20.185:20002/sys/minio/getfile';
+
+// const sslCert = require('../static/oauth2.crt');
 
 // axios.defaults.baseURL = BASE_URL;
+// axios.defaults.httpsAgent = {
+//     rejectUnauthorized: false, // 忽略证书验证
+//     // cert: Buffer.from(sslCert, 'utf-8'), // 加载SSL证
+// }
+
 
 //请求拦截器
 axios.interceptors.request.use(
@@ -75,9 +98,14 @@ axios.interceptors.request.use(
         return config;
     },
     function(error) {
+        console.log("axios 请求出错")
+        console.log(error)
         return Promise.reject(error); // 请求出错
     }
 );
+
+// 创建一个取消令牌
+// const cancelToken = axios.CancelToken.source();
 
 //返回拦截器
 axios.interceptors.response.use(
@@ -93,9 +121,8 @@ axios.interceptors.response.use(
         console.log('============接口返回数据 end=============')
         // console.log(response);
 
-        if (response.data.code === 401) {
-            setIsLogin(false)
-            setToken('')
+        if (response.data.code === 401 || response.data.msg === "授权异常!null") {
+            // cancelToken.cancel()
             resetLogin()
         }
         return response.data;
@@ -111,6 +138,9 @@ axios.interceptors.response.use(
         // }
     },
     function(error) {
+        console.log("axios 响应出错")
+        console.log(error)
+        console.log(axios.options)
         return Promise.reject(error);
     }
 );
@@ -118,16 +148,18 @@ axios.interceptors.response.use(
 function PostAxios(url, data, isJson = true) {
     return axios({
         method: 'POST',
-        url: BASE_URL + url,
+        url: url,
         data: isJson ? data : QS.stringify(data),
+        // httpsAgent: new https.Agent({ rejectUnauthorized: false })
     });
 }
 
 function GetAxios(url, data) {
     return axios({
         method: 'GET',
-        url: BASE_URL + url,
+        url: url,
         params: data,
+        // httpsAgent: new https.Agent({ rejectUnauthorized: false })
     });
 }
 
@@ -136,36 +168,41 @@ function GetAxios(url, data) {
 // formData.append('files', file);
 // formData.append('name', '2323');
 function UploadFile(data) {
-    // return axios({
-    //     method: 'POST',
-    //     url: UPLOAD_BASE_URL + '/sys/minio/upload',
-    //     data,
-    //     headers: {
-    //         'Content-Type': 'multipart/form-data'
-    //     }
-    // })
-    return new Promise(function (resolve, reject) {
-        let formData = new FormData();
+   
+    let formData = new FormData();
+    let file = {uri: data.uri, type: 'application/octet-stream', name: 'image.png'};
+    formData.append('file', file);
+    return axios({
+        method: 'POST',
+        url: UPLOAD_BASE_URL + '/sys/minio/upload',
+        data: formData,
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        }
+    })
 
-        let file = {uri: data.uri, type: 'application/octet-stream', name: 'image.png'};
-        formData.append('file', file);
-        fetch(UPLOAD_BASE_URL + '/sys/minio/upload', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'multipart/form-data;charset=utf-8',
-                // "x-access-token": token,
-            },
-            body: formData,
-        }).then((response) => response.json())
-            .then((responseData)=> {
-                console.log('uploadImage', responseData);
-                resolve(responseData);
-            })
-            .catch((err)=> {
-                console.log('err', err);
-                reject(err);
-            });
-    });
+    // return new Promise(function (resolve, reject) {
+    //     let formData = new FormData();
+
+    //     let file = {uri: data.uri, type: 'application/octet-stream', name: 'image.png'};
+    //     formData.append('file', file);
+    //     fetch(UPLOAD_BASE_URL + '/sys/minio/upload', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'multipart/form-data;charset=utf-8',
+    //             // "x-access-token": token,
+    //         },
+    //         body: formData,
+    //     }).then((response) => response.json())
+    //         .then((responseData)=> {
+    //             console.log('uploadImage', responseData);
+    //             resolve(responseData);
+    //         })
+    //         .catch((err)=> {
+    //             console.log('err', err);
+    //             reject(err);
+    //         });
+    // });
 }
 
 export {

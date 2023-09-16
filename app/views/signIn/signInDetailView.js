@@ -42,16 +42,22 @@ const SignInDetailView = () => {
 
     const uploadImage = async (fileUrl) => {
         Toast.showLoading('正在上传图片...')
-        const formData = new FormData()
-        formData.append('file', {uri: fileUrl});
-        const res = await UploadFile({uri: fileUrl});
-        Toast.hide()
-        if (res.code === 200) {
-            const fileId = res.msg
-            return fileId
-        } else {
-            Toast.show('图片上传失败')
+        try {
+            // const formData = new FormData()
+            // formData.append('file', {uri: fileUrl});
+            const res = await UploadFile({uri: fileUrl});
+            Toast.hide()
+            if (res.code === 200) {
+                const fileId = res.msg
+                return fileId
+            } else {
+                Toast.show('图片上传失败')
+            }
+        } catch (error) {
+            console.log(error)
+            Toast.show('网络异常')
         }
+        
     }
 
     const onSignIn = async () => {
@@ -61,6 +67,7 @@ const SignInDetailView = () => {
             return
         }
         const fileId = await uploadImage(fileUrl)
+        if (!fileId) { return }
         let paramsData = route.params.paramsData
         paramsData['signRemark'] = remarks
         paramsData['signPhoto'] = fileId
