@@ -10,13 +10,13 @@ export const APP_ID = 'duchajigou'
 export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded'}
 
 
-// const baseUrl = ''
-// const baseUrl = 'http://112.53.96.117:40001' // 'http://172.20.20.159:20001'
-const baseUrl = 'http://172.18.20.185:20001' 
+// const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
+const baseUrl = 'http://112.53.96.117:40001' // 外网ip
+// const baseUrl = 'http://172.18.20.185:20001' // 内网测试ip
 
-// export const UPLOAD_BASE_URL = baseUrl;
-export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002';
-export const IMAGE_BASE_URL = UPLOAD_BASE_URL + '/sys/minio/getfile'; // /microsys
+export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
+// export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002'; // 内网测试ip
+export const IMAGE_BASE_URL = UPLOAD_BASE_URL + '/sys/minio/getfile'; 
 
 export const ApiPath = {
 
@@ -44,33 +44,35 @@ export const ApiPath = {
     // 获取组织信息
     getMycompany: baseUrl + '/microsys/sys/user/mycompany',
 
-    
-    // // 项目列表 gonganlfy
-    // queryPersonProjectList: baseUrl + '/gonganlfy/sys/appCheck/queryPersonProjectList',
-    // // 签到
-    // projectSave: baseUrl + '/gonganlfy/sys/appCheck/save',
-    // // 首页统计
-    // homePageStatistics: baseUrl + '/gonganlfy/sys/appCheck/homePageStatistics',
-    // // 首页风险统计
-    // riskStatistics: baseUrl + '/gonganlfy/sys/appCheck/riskStatistics',
-    // // 签到统计
-    // queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
-    // // 签到详情
-    // queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
+    /** 内外网切换需修改地方start */
 
-     // 项目列表 gonganzyl  
-     queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
-     // 签到
-     projectSave: baseUrl + '/gonganzyl/sys/appCheck/save',
-     // 首页统计
-     homePageStatistics: baseUrl + '/gonganzyl/sys/appCheck/homePageStatistics',
-     // 首页风险统计
-     riskStatistics: baseUrl + '/gonganzyl/sys/appCheck/riskStatistics',
-     // 签到统计
-     queryClockStatistics: baseUrl + '/gonganzyl/sys/appCheck/queryClockStatistics',
-     // 签到详情
-     queryClockDetail: baseUrl + '/gonganzyl/sys/appCheck/queryClockDetail',
+    // 项目列表 gonganlfy  外网
+    queryPersonProjectList: baseUrl + '/gonganlfy/sys/appCheck/queryPersonProjectList',
+    // 签到
+    projectSave: baseUrl + '/gonganlfy/sys/appCheck/save',
+    // 首页统计
+    homePageStatistics: baseUrl + '/gonganlfy/sys/appCheck/homePageStatistics',
+    // 首页风险统计
+    riskStatistics: baseUrl + '/gonganlfy/sys/appCheck/riskStatistics',
+    // 签到统计
+    queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
+    // 签到详情
+    queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
+
+    //  // 项目列表 gonganzyl  内网
+    //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
+    //  // 签到
+    //  projectSave: baseUrl + '/gonganzyl/sys/appCheck/save',
+    //  // 首页统计
+    //  homePageStatistics: baseUrl + '/gonganzyl/sys/appCheck/homePageStatistics',
+    //  // 首页风险统计
+    //  riskStatistics: baseUrl + '/gonganzyl/sys/appCheck/riskStatistics',
+    //  // 签到统计
+    //  queryClockStatistics: baseUrl + '/gonganzyl/sys/appCheck/queryClockStatistics',
+    //  // 签到详情
+    //  queryClockDetail: baseUrl + '/gonganzyl/sys/appCheck/queryClockDetail',
  
+    /** 内外网切换需修改地方end */
 }
 
 
@@ -174,7 +176,7 @@ function UploadFile(data) {
     formData.append('file', file);
     return axios({
         method: 'POST',
-        url: UPLOAD_BASE_URL + '/sys/minio/upload', // /microsys
+        url: UPLOAD_BASE_URL + '/sys/minio/upload', 
         data: formData,
         headers: {
             'Content-Type': 'multipart/form-data',

@@ -2,9 +2,10 @@
 import { useNavigation, useRoute } from "@react-navigation/native"
 import React, { useEffect, useState } from "react"
 import { ScrollView, View, Text, StyleSheet, TouchableWithoutFeedback } from "react-native"
-import { ApiPath, GetAxios, IMAGE_BASE_URL } from "../../api/api"
+import { APP_ID, ApiPath, GetAxios, IMAGE_BASE_URL } from "../../api/api"
 import FastImage from 'react-native-fast-image'
 import ImageView from "react-native-image-viewing";
+import { getToken } from "../../storage"
 
 const SignInStatisticsDetail = () => {
 
@@ -14,16 +15,30 @@ const SignInStatisticsDetail = () => {
     const [itemData, setItemData] = useState({})
     const [isShowModal, setIsShowModal] = useState(false);
 
+    const [headers, setHeaders] = useState({});
+
+
     useEffect(() => {
         navigation.setOptions({
             title: '签到详情'
         })
     }, [navigation])
-
+    
 
     useEffect(() => {
+        getAuthToken()
         fetchData()
     }, [])
+
+    const getAuthToken = async () => {
+        let token = await getToken()
+        let newHeaders = {
+            Authorization:  `Bearer ${token || ''}`,
+            'app-id': APP_ID,
+            deviceType: 'app'
+        }
+        setHeaders(newHeaders);
+    }
 
     const fetchData = async () => {
         const res = await GetAxios(ApiPath.queryClockDetail, {
@@ -100,7 +115,7 @@ const SignInStatisticsDetail = () => {
                     <FastImage style={{borderRadius: 4, width: 100, height: 100, marginTop: 10, backgroundColor: '#f5f5f5'}}
                         source={{
                             uri: `${IMAGE_BASE_URL}?id=${itemData.signPhoto}`,
-                            // headers: { Authorization: 'someAuthToken' },
+                            headers: headers,
                             priority: FastImage.priority.normal,
                         }}
                         resizeMode={FastImage.resizeMode.contain}
@@ -120,7 +135,7 @@ const SignInStatisticsDetail = () => {
             </ScrollView>
 
             <ImageView
-                images={[{uri: `${IMAGE_BASE_URL}?id=${itemData.signPhoto}`}]}
+                images={[{uri: `${IMAGE_BASE_URL}?id=${itemData.signPhoto}`, headers: headers}]}
                 imageIndex={0}
                 visible={isShowModal}
                 onRequestClose={() => setIsShowModal(false)}
