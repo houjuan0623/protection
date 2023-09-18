@@ -339,6 +339,10 @@ const PhoneLogin = () => {
                     </Text>
                 </View>
             </TouchableOpacity>
+
+            <Text style={{marginBottom: 20, marginHorizontal: 20, textAlign: 'center'}} adjustsFontSizeToFit={true} numberOfLines={1}>
+                技术支撑单位：河南金盾信安检测评估中心有限公司
+            </Text>
         </View>
     );
 };
@@ -355,6 +359,7 @@ const styles = StyleSheet.create({
         color: '#333',
         textAlign: 'center',
         fontWeight: 'bold',
+        marginHorizontal: 50
     },
     formContainer: {
         backgroundColor: '#fff',
