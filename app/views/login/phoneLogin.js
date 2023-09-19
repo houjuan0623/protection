@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
     Image,
+    Platform,
     ScrollView,
     StyleSheet,
     Text,
@@ -17,6 +18,7 @@ import { Images } from '../../constants/Images';
 import { getLastLoginPhone, getIsLogin, setLastLoginPhone, setToken, setUserInfo, getUserInfo, setIsLogin } from "../../storage";
 import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
 import { resetLogin, resetTabbar } from '../../../RootNavigation';
+import AppBottomView from '../../components/appBottomView';
 
 
 const PhoneLogin = () => {
@@ -38,14 +40,14 @@ const PhoneLogin = () => {
         const getLoginState = async () => {
             try {
                 const isLogin = await getIsLogin();
-                if (isLogin) {
-                    resetTabbar()
-                    // navigation.reset({
-                    //     index: 0,
-                    //     routes: [{ name: 'GP_tabBar' }],
-                    // });
-                    return;
-                }
+                // if (isLogin) {
+                //     resetTabbar()
+                //     // navigation.reset({
+                //     //     index: 0,
+                //     //     routes: [{ name: 'GP_tabBar' }],
+                //     // });
+                //     return;
+                // }
                 setIsFinished(true);
                 navigation.setOptions({
                     title: '登录',
@@ -105,24 +107,30 @@ const PhoneLogin = () => {
              Toast.show('手机号格式不正确');
              return;
         }
-        Toast.showOnlyLoading();
-        // 
-        const res = await GetAxios(`${ApiPath.getSmsCode}?mobile=${phone}&secretkey=${GET_CODE_SECRET_KEY}`, {});
-        Toast.hide();
-        if (res.code === 200) {
-            setIsRegister(true)
-            startTimer();
-        } else {
-            const msg = res.msg
-            if (msg === '用户不存在!') {
-                navigation.navigate('GP_loginError')
-            } else if (msg === '请使用人脸认证登陆!') {
-                setIsRegister(false)
-                faceLogin()
+        try {
+            Toast.showOnlyLoading();
+            // 
+            const res = await GetAxios(`${ApiPath.getSmsCode}?mobile=${phone}&secretkey=${GET_CODE_SECRET_KEY}`, {});
+            Toast.hide();
+            if (res.code === 200) {
+                setIsRegister(true)
+                startTimer();
             } else {
-                Toast.show(res.msg)
-            }    
+                const msg = res.msg
+                if (msg === '用户不存在!') {
+                    navigation.navigate('GP_loginError')
+                } else if (msg === '请使用人脸认证登陆!') {
+                    setIsRegister(false)
+                    faceLogin()
+                } else {
+                    setIsRegister(null)
+                    Toast.show(res.msg)
+                }    
+            }
+        } catch (error) {
+            Toast.show('服务器异常')
         }
+        
     };
 
     const startTimer = () => {
@@ -224,9 +232,14 @@ const PhoneLogin = () => {
                 phone,
                 metaInfo: typeof metaInfo === 'string' ? metaInfo : JSON.stringify(metaInfo),
             });
-            Toast.hide();
+            // Toast.hide();
             
             if (res.code === 200) {
+                if (Platform.OS === 'android') {
+                    setTimeout(() => {
+                        Toast.hide()
+                    }, 1000);
+                }
                 const certifyId = res.data;
                 console.log(certifyId);
                 const authRes = await faceVerifyWithCertifyId(certifyId);
@@ -247,14 +260,20 @@ const PhoneLogin = () => {
                         const data = res.data || {};
                         console.log(data);
                         loginSuccess(data, true);
+                    } else {
+                        setIsRegister(null)
+                        Toast.showFail(res.msg || '登录失败');
                     }
                 } else {
+                    setIsRegister(null)
                     Toast.showFail(authRes.title || '认证失败');
                 }
             } else {
+                setIsRegister(null)
                 Toast.showFail(res.msg || '登录失败');
             }
         } catch (e) {
+            setIsRegister(null)
             Toast.hide();
             Toast.show('网络异常');
         }
@@ -296,7 +315,11 @@ const PhoneLogin = () => {
                             keyboardType={'number-pad'}
                             maxLength={11}
                             value={phone}
-                            onChangeText={text => setPhone(text)}
+                            onChangeText={text => {
+                                setPhone(text)
+                                setGetCodeStatus(0)
+                                setIsRegister(null)
+                            }}
                         />
                     </View>
                     {
@@ -340,9 +363,7 @@ const PhoneLogin = () => {
                 </View>
             </TouchableOpacity>
 
-            <Text style={{marginBottom: 20, marginHorizontal: 20, textAlign: 'center'}} adjustsFontSizeToFit={true} numberOfLines={1}>
-                技术支撑单位：河南金盾信安检测评估中心有限公司
-            </Text>
+            <AppBottomView/>
         </View>
     );
 };

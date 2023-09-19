@@ -18,12 +18,15 @@ import { AMapSdk } from 'react-native-amap3d';
 import { ALIYUN_ONEPASS_KEY, AMAMP_KEY } from './config';
 import { RootSiblingParent } from 'react-native-root-siblings';
 import * as OnePass from './AliyunTools';
+import { setIsLogin, setToken } from './app/storage';
 
 RNScreens.enableScreens();
 
 const App = () => {
 
     useEffect(() => {
+        loginOut()
+        
         AMapSdk.init(
             Platform.select({
                 android: AMAMP_KEY.ANDROID,
@@ -45,6 +48,11 @@ const App = () => {
         };
         initAliyunOnepass();
     }, []);
+
+    const loginOut = async () => {
+        await setIsLogin(false)
+        await setToken('')
+    }
 
     return (
         <RootSiblingParent>

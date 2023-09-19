@@ -17,6 +17,7 @@ import { Images } from '../../constants/Images';
 import { TabView, SceneMap, TabBar } from 'react-native-tab-view';
 import { ApiPath, GetAxios, PostAxios } from '../../api/api';
 import Toast from '../../components/toast/Toast';
+import AppBottomView from '../../components/appBottomView';
 
 const SignInListView = () => {
 
@@ -25,11 +26,11 @@ const SignInListView = () => {
         navigation.setOptions({
             title: '网络安全等级保护测评活动监督平台',
             headerTitleStyle: {fontSize: Platform.OS === 'android' ? 16 : 17},
-            headerRight: () => <View style={{marginRight: 12}}>
-                <TouchableOpacity>
-                    <Image source={Images.search}/>
-                </TouchableOpacity>
-            </View>,
+            // headerRight: () => <View style={{marginRight: 12}}>
+            //     <TouchableOpacity>
+            //         <Image source={Images.search}/>
+            //     </TouchableOpacity>
+            // </View>,
         });
     }, [navigation]);
 
@@ -171,6 +172,7 @@ const SignInListView = () => {
               进行中项目列表
             </Text>
             <FlatList
+                // styles={{height: '100%'}}
                 keyExtractor={(item, i) => i.toString()}
                 data={data}
                 renderItem={renderItem}
@@ -184,6 +186,7 @@ const SignInListView = () => {
                     fetchData()
                 }}
                 ListEmptyComponent={() => renderEmpty()}
+                // ListFooterComponent={() => <AppBottomView/>}
             />
             {/* <TabView
                 onIndexChange={onHandleIndexChange}
@@ -230,7 +233,7 @@ const SignInListView = () => {
                     />
                }
             /> */}
-
+            <AppBottomView/>
         </View>
     );
 };

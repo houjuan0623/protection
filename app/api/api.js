@@ -11,7 +11,7 @@ export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded
 
 
 // const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
-const baseUrl = 'http://112.53.96.117:40001' // 外网ip
+const baseUrl = 'https://gadc.kingduns.com:40001' // 外网
 // const baseUrl = 'http://172.18.20.185:20001' // 内网测试ip
 
 export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
@@ -58,6 +58,8 @@ export const ApiPath = {
     queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
     // 签到详情
     queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
+    // 获取证书编号和等级
+    getCertificateInfo: baseUrl + '/gonganlfy/sys/jigouPerson/getCertificateInfo',
 
     //  // 项目列表 gonganzyl  内网
     //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
@@ -73,6 +75,9 @@ export const ApiPath = {
     //  queryClockDetail: baseUrl + '/gonganzyl/sys/appCheck/queryClockDetail',
  
     /** 内外网切换需修改地方end */
+
+    
+
 }
 
 

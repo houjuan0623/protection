@@ -18,6 +18,7 @@ import Modal from 'react-native-modal';
 import { Images } from '../../constants/Images';
 import { setIsLogin, setToken } from "../../storage";
 import { resetTabbar } from '../../../RootNavigation';
+import AppBottomView from '../../components/appBottomView';
 
 const FaceAuthView = () => {
 
@@ -205,6 +206,8 @@ const FaceAuthView = () => {
 
                 </View>
             </Modal>
+
+            <AppBottomView/>
         </View>
     );
 };

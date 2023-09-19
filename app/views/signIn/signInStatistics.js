@@ -4,6 +4,7 @@ import { FlatList, StyleSheet, TouchableWithoutFeedback, View, Text, Image } fro
 import { ApiPath, GetAxios } from "../../api/api";
 import { Images } from "../../constants/Images";
 import { MapView, Marker } from 'react-native-amap3d';
+import AppBottomView from "../../components/appBottomView";
 
 const SignInStatistics = (props) => {
 
@@ -119,6 +120,17 @@ const SignInStatistics = (props) => {
             name = name.substr(name.length-2)
         }
 
+        //  签到类型(0-现场测评，1-首次会议，2-末次会议)
+        let signType = item.signType || ''
+        let signTypeName = ''
+        if (signType == 1) {
+            signTypeName = '首次签到'
+        } else if (signType == 0) {
+            signTypeName = '实施签到'
+        } else if (signType == 2) {
+            signTypeName = '末次签到'
+        }
+
         return (
             <View style={{paddingHorizontal: 20, paddingBottom: 10}}>
                 <TouchableWithoutFeedback onPress={() => onDetail(item)}>
@@ -143,6 +155,13 @@ const SignInStatistics = (props) => {
                         <View style={{height: 1, backgroundColor: '#E2E2E2', marginVertical: 10}}/>
 
                         <Text style={{fontSize: 12, color: '#999'}}>
+                            签到类型
+                        </Text>
+                        <Text style={{fontSize: 12, color: '#333', marginTop: 10}}>
+                            {signTypeName}
+                        </Text>
+
+                        <Text style={{fontSize: 12, color: '#999', marginTop: 10}}>
                             签到地点
                         </Text>
                         <Text style={{fontSize: 12, color: '#333', marginTop: 10}}>
@@ -165,6 +184,7 @@ const SignInStatistics = (props) => {
                 ListHeaderComponent={renderHeader}
                 ListEmptyComponent={renderEmpty}
             />
+            {/* <AppBottomView/> */}
         </View>
     )
 }

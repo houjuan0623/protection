@@ -17,6 +17,7 @@ import { Cell, Col, Cols, Row, Rows, Table, TableWrapper } from "../../component
 import { ApiPath, GetAxios } from "../../api/api";
 import Toast from "../../components/toast/Toast";
 import _, { values } from "lodash";
+import AppBottomView from "../../components/appBottomView";
 
 const Home = () => {
 
@@ -148,7 +149,7 @@ const Home = () => {
                                 <Text style={{color: '#fff', fontWeight: 'bold', fontSize: 18}}>
                                     {item.value}
                                 </Text>
-                                <Text style={{color: '#fff', fontSize: 14, marginTop: 6}}>
+                                <Text style={{color: '#fff', fontSize: 12.5, marginTop: 6}}>
                                     {item.title}
                                 </Text>
                             </View>
@@ -412,7 +413,10 @@ const Home = () => {
                 {renderStatistics2()}
                 {renderStatistics3()}
                 {renderStatistics4()}
+                
+                <AppBottomView/>
             </ScrollView>
+            
         </View>
     );
 };

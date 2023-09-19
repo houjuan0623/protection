@@ -22,6 +22,7 @@ import ImageView from "react-native-image-viewing";
 import moment from "moment";
 import { ApiPath, PostAxios, UploadFile } from "../../api/api";
 import Toast from '../../components/toast/Toast';
+import AppBottomView from '../../components/appBottomView';
 
 const SignInDetailView = () => {
 
@@ -55,7 +56,7 @@ const SignInDetailView = () => {
             }
         } catch (error) {
             console.log(error)
-            Toast.show('网络异常')
+            Toast.show('服务端异常')
         }
         
     }
@@ -66,21 +67,28 @@ const SignInDetailView = () => {
             Toast.show('请先拍摄照片')
             return
         }
-        const fileId = await uploadImage(fileUrl)
-        if (!fileId) { return }
-        let paramsData = route.params.paramsData
-        paramsData['signRemark'] = remarks
-        paramsData['signPhoto'] = fileId
-        Toast.showOnlyLoading()
-        const res = await PostAxios(ApiPath.projectSave, paramsData);
-        Toast.hide()
-        if (res.code === 200) {
-            Toast.show('签到成功')
-            DeviceEventEmitter.emit('refreshProjectList')
-            setTimeout(() => {
-                navigation.dispatch(StackActions.popToTop())
-            }, 1000)
+        try {
+            const fileId = await uploadImage(fileUrl)
+            if (!fileId) { return }
+            let paramsData = route.params.paramsData
+            paramsData['signRemark'] = remarks
+            paramsData['signPhoto'] = fileId
+            Toast.showOnlyLoading()
+            const res = await PostAxios(ApiPath.projectSave, paramsData);
+            Toast.hide()
+            if (res.code === 200) {
+                Toast.show('签到成功')
+                DeviceEventEmitter.emit('refreshProjectList')
+                setTimeout(() => {
+                    navigation.dispatch(StackActions.popToTop())
+                }, 1000)
+            } else {
+                Toast.show(res.msg || '签到失败')
+            }
+        } catch (error) {
+            Toast.show('服务器异常')
         }
+        
     }
 
     const onCameraPhoto = () => {
@@ -246,7 +254,7 @@ const SignInDetailView = () => {
                 visible={isShowModal}
                 onRequestClose={() => setIsShowModal(false)}
             />
-
+            {/* <AppBottomView/> */}
         </View>
     );
 };

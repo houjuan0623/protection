@@ -5,6 +5,7 @@ import { getUserInfo, mergeUserInfo, setIsLogin, setToken } from "../../storage"
 import { Images } from "../../constants/Images";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ApiPath, GetAxios } from "../../api/api";
+import AppBottomView from "../../components/appBottomView";
 
 
 
@@ -26,12 +27,16 @@ const MineView = () => {
 
     const [mycompanyInfo, setMycompanyInfo] = useState({})
     
+    const [certificateInfo, setCertificateInfo] = useState({});
+
     const [refreshing, setRefreshing] = useState(false)
 
     useEffect(() => {
         fetchCompanyInfo()
         getLocal()
         fetchData()
+
+        fetchCertificateInfo()
     }, [])
 
     const getLocal = async () => {
@@ -58,6 +63,14 @@ const MineView = () => {
             setMycompanyInfo(data)
         }
         
+    }
+
+    const fetchCertificateInfo = async () => {
+        const res = await GetAxios(ApiPath.getCertificateInfo);
+        if (res.code === 200) {
+            let data = res.data
+            setCertificateInfo(data)
+        }
     }
 
     const generateAvatarName = (item) => {
@@ -89,6 +102,8 @@ const MineView = () => {
                 {renderRow('部门', meInfo.orgName || '')}
                 {/* {renderRow('岗位', meInfo.jobName || '')} */}
                 {/* {renderRow('测评师等级', '')} */}
+                {renderRow('证书等级', certificateInfo.id || '')}
+                {renderRow('证书编号', certificateInfo.name || '')}
                 {renderRow('手机号码', meInfo.mobile || '')}
             </View>
         );
@@ -152,7 +167,8 @@ const MineView = () => {
                     </Text>
                 </View>
             </TouchableOpacity>
-
+            
+            <AppBottomView/>
         </View>
     )
 }

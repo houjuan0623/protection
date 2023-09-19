@@ -6,6 +6,7 @@ import { APP_ID, ApiPath, GetAxios, IMAGE_BASE_URL } from "../../api/api"
 import FastImage from 'react-native-fast-image'
 import ImageView from "react-native-image-viewing";
 import { getToken } from "../../storage"
+import AppBottomView from "../../components/appBottomView"
 
 const SignInStatisticsDetail = () => {
 
@@ -140,6 +141,7 @@ const SignInStatisticsDetail = () => {
                 visible={isShowModal}
                 onRequestClose={() => setIsShowModal(false)}
             />
+            {/* <AppBottomView/> */}
         </View>
     )
 }

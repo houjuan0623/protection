@@ -28,6 +28,7 @@ import * as AmapGeolocation from 'react-native-amap-geolocation';
 import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
 import Toast from '../../components/toast/Toast';
 import { ApiPath, PostAxios } from '../../api/api';
+import AppBottomView from '../../components/appBottomView';
 
 
 const SignInView = (props) => {
@@ -166,6 +167,10 @@ const SignInView = (props) => {
     const onSignIn = async () => {
         if (!myLocation.longitude || !myLocation.latitude) {
             Toast.show('未获取到位置信息，请确保手机已经授权访问位置信息');
+            return
+        }
+        if (!myLocation.address) {
+            Toast.show('未获取到位置信息')
             return
         }
         
@@ -356,12 +361,12 @@ const SignInView = (props) => {
                         </ImageBackground>
                     </TouchableWithoutFeedback>
 
-                    <Text style={{fontSize: 13, color: '#333', marginTop: 15}}>
+                    {/* <Text style={{fontSize: 13, color: '#333', marginTop: 15}}>
                         今日你还未签到
-                    </Text>
+                    </Text> */}
                 </View>
+                {/* <AppBottomView/> */}
             </ScrollView>
-
         </View>
     );
 
