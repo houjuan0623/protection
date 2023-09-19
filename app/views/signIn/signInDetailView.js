@@ -15,7 +15,7 @@ import {
 import { StackActions, useNavigation, useRoute } from "@react-navigation/native";
 import { Images } from '../../constants/Images';
 import ImagePicker from 'react-native-image-crop-picker';
-import ImageMarker, { ImageFormat, Position } from 'react-native-image-marker';
+import ImageMarker, { ImageFormat, Position, TextBackgroundType } from 'react-native-image-marker';
 import Modal from "react-native-modal";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import ImageView from "react-native-image-viewing";
@@ -113,10 +113,11 @@ const SignInDetailView = () => {
                             position: Position.bottomLeft,
                         },
                         style: {
+                            marginRight: 500,
                             color: '#FF6A08',
                             // fontName: 'Arial',
-                            fontSize: Platform.OS === 'ios' ? 40 : 12,
-                            bold: true,
+                            fontSize: Platform.OS === 'ios' ? 40 : 10,
+                            // bold: true,
                             // italic: true,
                             // shadowStyle: {
                             //     dx: 10.5,
@@ -124,6 +125,12 @@ const SignInDetailView = () => {
                             //     radius: 20.9,
                             //     color: '#FF6A08AA',
                             // },
+                            textBackgroundStyle: {
+                                // type: TextBackgroundType.stretchX,
+                                paddingX: 20,
+                                paddingY: 20,
+                                color: 'transparent' // '#0f0A' ,
+                            }
                         },
                     },
                 ],

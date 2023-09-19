@@ -223,11 +223,11 @@ const PhoneLogin = () => {
     }
 
     const faceLogin = async () => {
-        const metaInfo = await getMetaInfo();
-        console.log(metaInfo);
-
+        
         try {
             Toast.showOnlyLoading();
+            const metaInfo = await getMetaInfo();
+            console.log(metaInfo);
             const res = await GetAxios(ApiPath.getUserCertifyId, {
                 phone,
                 metaInfo: typeof metaInfo === 'string' ? metaInfo : JSON.stringify(metaInfo),
@@ -351,17 +351,17 @@ const PhoneLogin = () => {
                     }
 
                 </View>
-            </ScrollView>
 
-            <TouchableOpacity onPress={onLogin}>
-                <View style={{marginVertical: 20, marginHorizontal: 25, height: 50, backgroundColor: '#1E67A7',
-                    justifyContent: 'center', alignItems: 'center', borderRadius: 8,
-                }}>
-                    <Text style={{color: '#fff', fontSize: 18}}>
-                        下一步
-                    </Text>
-                </View>
-            </TouchableOpacity>
+                <TouchableOpacity onPress={onLogin}>
+                    <View style={{marginVertical: 20, marginHorizontal: 15, height: 50, backgroundColor: '#1E67A7',
+                        justifyContent: 'center', alignItems: 'center', borderRadius: 8,
+                    }}>
+                        <Text style={{color: '#fff', fontSize: 18}}>
+                            下一步
+                        </Text>
+                    </View>
+                </TouchableOpacity>
+            </ScrollView>
 
             <AppBottomView/>
         </View>
