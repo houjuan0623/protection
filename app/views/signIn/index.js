@@ -249,6 +249,10 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingTop: 15,
     },
+    title: {
+        color: '#333',
+        fontSize: 14
+    },
     subtitle: {
         color: '#666',
         fontSize: 14,

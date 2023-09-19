@@ -38,6 +38,7 @@ const SignInDetailView = () => {
     useEffect(() => {
         navigation.setOptions({
             title: '网络安全等级保护测评活动监督平台',
+            headerTitleStyle: {fontSize: Platform.OS === 'android' ? 16 : 17},
         });
     }, [navigation]);
 
@@ -110,7 +111,7 @@ const SignInDetailView = () => {
                     {
                         text:`${moment().format('llll')}\n${route.params.paramsData.signAddress}\n${`被测单位: ${route.params.itemData.evaluatedUnitName}`}`,
                         positionOptions: {
-                            position: Position.bottomLeft,
+                            position: Position.bottomCenter,
                         },
                         style: {
                             // textAlign: 'right',
@@ -126,7 +127,7 @@ const SignInDetailView = () => {
                             //     color: '#FF6A08AA',
                             // },
                             textBackgroundStyle: {
-                                type: TextBackgroundType.stretchX,
+                                type: TextBackgroundType.none,
                                 paddingX: 20,
                                 paddingY: 20,
                                 color: 'transparent' // '#0f0A' ,
