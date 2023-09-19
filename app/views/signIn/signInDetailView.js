@@ -113,7 +113,7 @@ const SignInDetailView = () => {
                             position: Position.bottomLeft,
                         },
                         style: {
-                            marginRight: 500,
+                            // textAlign: 'right',
                             color: '#FF6A08',
                             // fontName: 'Arial',
                             fontSize: Platform.OS === 'ios' ? 40 : 10,
@@ -126,7 +126,7 @@ const SignInDetailView = () => {
                             //     color: '#FF6A08AA',
                             // },
                             textBackgroundStyle: {
-                                // type: TextBackgroundType.stretchX,
+                                type: TextBackgroundType.stretchX,
                                 paddingX: 20,
                                 paddingY: 20,
                                 color: 'transparent' // '#0f0A' ,
