@@ -19,10 +19,12 @@ import { getLastLoginPhone, getIsLogin, setLastLoginPhone, setToken, setUserInfo
 import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
 import { resetLogin, resetTabbar } from '../../../RootNavigation';
 import AppBottomView from '../../components/appBottomView';
+import Spinner from 'react-native-loading-spinner-overlay';
 
 
 const PhoneLogin = () => {
 
+    const [spinner, setSpinner] = useState(false);
 
     const navigation = useNavigation();
     useEffect(() => {
@@ -108,13 +110,15 @@ const PhoneLogin = () => {
              return;
         }
         try {
-            Toast.showOnlyLoading();
+            // Toast.showOnlyLoading();
+            setSpinner(true);
             // 
             const res = await GetAxios(`${ApiPath.getSmsCode}?mobile=${phone}&secretkey=${GET_CODE_SECRET_KEY}`, {});
-            Toast.hide();
+            // Toast.hide();
             if (res.code === 200) {
                 setIsRegister(true)
                 startTimer();
+                setSpinner(false)
             } else {
                 const msg = res.msg
                 if (msg === '用户不存在!') {
@@ -124,10 +128,12 @@ const PhoneLogin = () => {
                     faceLogin()
                 } else {
                     setIsRegister(null)
+                    setSpinner(false)
                     Toast.show(res.msg)
                 }    
             }
         } catch (error) {
+            setSpinner(false)
             Toast.show('服务器异常')
         }
         
@@ -225,7 +231,7 @@ const PhoneLogin = () => {
     const faceLogin = async () => {
         
         try {
-            Toast.showOnlyLoading();
+            // Toast.showOnlyLoading();
             const metaInfo = await getMetaInfo();
             console.log(metaInfo);
             const res = await GetAxios(ApiPath.getUserCertifyId, {
@@ -233,13 +239,14 @@ const PhoneLogin = () => {
                 metaInfo: typeof metaInfo === 'string' ? metaInfo : JSON.stringify(metaInfo),
             });
             // Toast.hide();
-            
+            setSpinner(false);
+
             if (res.code === 200) {
-                if (Platform.OS === 'android') {
-                    setTimeout(() => {
-                        Toast.hide()
-                    }, 1000);
-                }
+                // if (Platform.OS === 'android') {
+                //     setTimeout(() => {
+                //         Toast.hide()
+                //     }, 1000);
+                // }
                 const certifyId = res.data;
                 console.log(certifyId);
                 const authRes = await faceVerifyWithCertifyId(certifyId);
@@ -273,6 +280,7 @@ const PhoneLogin = () => {
                 Toast.showFail(res.msg || '登录失败');
             }
         } catch (e) {
+            setSpinner(false);
             setIsRegister(null)
             Toast.hide();
             Toast.show('网络异常');
@@ -296,6 +304,11 @@ const PhoneLogin = () => {
 
     return (
         <View style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+             <Spinner
+                visible={spinner}
+                // textContent={'Loading...'}
+                // textStyle={{color: '#fff'}}
+            />
             <ScrollView>
                 <View style={styles.logoContainer}>
                     <Image source={Images.login_logo}/>

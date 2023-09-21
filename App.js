@@ -34,19 +34,19 @@ const App = () => {
             })
         );
 
-        const initAliyunOnepass = async () => {
-            try {
-                await OnePass.init(
-                    Platform.select({
-                        android: ALIYUN_ONEPASS_KEY.android,
-                        ios: ALIYUN_ONEPASS_KEY.ios,
-                    })
-                );
-            } catch (error) {
-                console.log(error);
-            }
-        };
-        initAliyunOnepass();
+        // const initAliyunOnepass = async () => {
+        //     try {
+        //         await OnePass.init(
+        //             Platform.select({
+        //                 android: ALIYUN_ONEPASS_KEY.android,
+        //                 ios: ALIYUN_ONEPASS_KEY.ios,
+        //             })
+        //         );
+        //     } catch (error) {
+        //         console.log(error);
+        //     }
+        // };
+        // initAliyunOnepass();
     }, []);
 
     const loginOut = async () => {

@@ -112,24 +112,27 @@ const SignInDetailView = () => {
                         text:`${moment().format('llll')}\n${route.params.paramsData.signAddress}\n${`被测单位: ${route.params.itemData.evaluatedUnitName}`}`,
                         positionOptions: {
                             position: Position.bottomCenter,
+                            // x:20,
+                            // y:20,
                         },
                         style: {
                             // textAlign: 'right',
                             color: '#FF6A08',
                             // fontName: 'Arial',
                             fontSize: Platform.OS === 'ios' ? 40 : 10,
-                            // bold: true,
-                            // italic: true,
-                            // shadowStyle: {
-                            //     dx: 10.5,
-                            //     dy: 20.8,
-                            //     radius: 20.9,
-                            //     color: '#FF6A08AA',
-                            // },
+                            // underline: true,
+                            bold: true,
+                            italic: true,
+                            shadowStyle: Platform.OS === 'android' ? {
+                                dx: 10.5,
+                                dy: 20.8,
+                                radius: 20.9,
+                                color: '#FF6A08AA',
+                            } : null,
                             textBackgroundStyle: {
                                 type: TextBackgroundType.none,
-                                paddingX: 20,
-                                paddingY: 20,
+                                paddingX: 10,
+                                paddingY: 10,
                                 color: 'transparent' // '#0f0A' ,
                             }
                         },
