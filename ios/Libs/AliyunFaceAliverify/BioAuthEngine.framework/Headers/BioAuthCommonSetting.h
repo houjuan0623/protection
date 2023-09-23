@@ -426,6 +426,7 @@ static NSString *const kBioAuthMergeValidateKey = @"mergeValidate";
 static NSString *const kAPBGWOperationType = @"oprationType";             //NSString, oprationType
 static NSString *const kAPBGWReturnType = @"returnType";                //NSString, returnType
 static NSString *const kAPBGWGatewayURL = @"gatewayURL";               //NSString, gatewayURL
+static NSString *const kAPBGWBackupURL = @"backupURL";               //NSString, backupUrl
 static NSString *const kAPBGWHeadConfig = @"headConfig";
 #endif /* BioAuthCommonSetting_h */
 

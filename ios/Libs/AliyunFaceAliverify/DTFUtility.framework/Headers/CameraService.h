@@ -171,7 +171,7 @@ typedef struct camera_configuration_t{
  
  The capture session needs to be started manually. This is a synchronous operation.
  */
-- (void)startCamera;
+- (void)startCameraCompletion:(void (^)(void))completionBlock;
 
 /**
  Stop the capture session.
@@ -187,4 +187,8 @@ typedef struct camera_configuration_t{
  */
 - (void)takePicture:(DTFCameraTakePhotoCompletion)completion;
 
+//切换闪光灯状态
+- (void)flashOff;
+
+- (void)flashOn;
 @end

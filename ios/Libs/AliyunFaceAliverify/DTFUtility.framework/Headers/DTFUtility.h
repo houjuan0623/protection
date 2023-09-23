@@ -31,3 +31,7 @@ FOUNDATION_EXPORT const unsigned char DTFUtilityVersionString[];
 #import <DTFUtility/ZDeviceInfo.h>
 #import <DTFUtility/ZimModelDownloader.h>
 #import <DTFUtility/ZIMResponse.h>
+#import <DTFUtility/CameraService.h>
+#import <DTFUtility/NSString+DTFBase64.h>
+#import <DTFUtility/DTFConstant.h>
+#import <DTFUtility/DTFServerError.h>

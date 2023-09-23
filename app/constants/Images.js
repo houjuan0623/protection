@@ -6,8 +6,9 @@ export const Images = {
     tabBar_signIn_normal: require('../static/images/signIn_normal.png'),
     tabBar_signIn_selected: require('../static/images/signIn_selected.png'),
     tabBar_mine_normal: require('../static/images/mine_normal.png'),
-    tabBar_mine_selected: require('../static/images/mine_normal.png'),
+    tabBar_mine_selected: require('../static/images/mine_selected.png'),
     tabBar_announce_normal: require('../static/images/announce.png'),
+    tabBar_announce_selected: require('../static/images/announce_selected.png'),
     tabBar_feedback_normal: require('../static/images/feedback_normal.png'),
     tabBar_feedback_selected: require('../static/images/feedback_selected.png'),
 

@@ -13,3 +13,15 @@
 - (instancetype)initWithConfig:(NSDictionary *)configDict;
 
 @end
+
+@interface ToygerDocConfig : NSObject
+
+@property(nonatomic, assign) int thickness;
+
+@property(nonatomic, assign) CGRect frame;
+
+@property(nonatomic, assign) float boundaryThreshold;
+
+@property(nonatomic, assign) int stackTime;
+
+@end

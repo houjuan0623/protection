@@ -14,6 +14,8 @@
 
 - (NSString *)gatewayURL;
 
+- (NSArray *)backupURL;
+
 - (NSDictionary *)headConfig;
 
 - (NSString *)DTFInitRequestOperationType;

@@ -18,6 +18,8 @@
  *  @return 生成一个配置对象
  */
 - (instancetype)initWithBisConfig:(NSString *)biscfg;
+
+- (instancetype)initWithBisDocConfig:(NSString *)biscfg;
 /**
  *  bisToken
  *
@@ -28,6 +30,8 @@
 - (NSString * )ioscfg;
 
 - (NSString * )iosvoicecfg;
+
+- (APBToygerSoluCfg *)solucfg;
 
 - (APBToygerRemoteConfig *)bisConfig;
 

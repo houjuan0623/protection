@@ -30,7 +30,7 @@
  *  @param request 初始化请求
  *  @param blk     网络请求结果回调处理，result为ZimInitResponse
  */
-- (void)doFastUploadInitRequest:(ZimInitRequest * )request withcompletionBlock:(DTFRpcCompletionBlock)blk;
+- (void)doFastUploadInitRequest:(NSDictionary * )request withcompletionBlock:(DTFRpcCompletionBlock)blk;
 /**
  *  zim validate request
  *
@@ -42,6 +42,12 @@
 
 //OCR接口
 - (void) doSendOCRContent:(NSString*)certifyId idSide:(NSString*)side withImage:(NSData*)imageData withcompletionBlock:(rpcCompletionBlock)blk;
+
+//EKYC OCR接口
+- (void)doSendEKYCOCRContent:(NSDictionary*)params withcompletionBlock:(DTFRpcCompletionBlock)blk ;
+
+//EKYC OCR确认接口
+- (void)doSendEKYCOCRContentConfrim:(NSDictionary*)params withcompletionBlock:(DTFRpcCompletionBlock)blk ;
 
 // SMS 请求接口
 - (void)getSMSCode:(NSDictionary*)serviceParameters completionBlock:(DTFRpcCompletionBlock)blk;

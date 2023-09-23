@@ -66,3 +66,4 @@
 "APBToygerFacade:未能识别人脸"="Face not detected";
 "APBToygerFacade:人脸检测中"="Face Scan";
 "APBToygerFacade:刷脸失败次数过多，请稍后再试"="Too many failed attempts, please try again later";
+"APBToygerFacade:请保持单人操作"=" ";

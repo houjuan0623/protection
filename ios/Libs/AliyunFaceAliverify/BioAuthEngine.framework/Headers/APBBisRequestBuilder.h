@@ -19,4 +19,12 @@
                                     andCypherData:(NSString *) aesKeyData
                                           encrypt:(BOOL) encrypt;
 
++ (APBBisUploadGwRequest *)buildEKYCRequestWithContentData:(NSString *)content
+                                                 behaveLog:(BisBehavLog *)behavlog
+                                             andCypherData:(NSString *)aesKeyData;
+
++ (NSString *)rsaImage:(NSString *) pubKey image:(UIImage *)image;
+
++ (UIImage *)compressImage:(UIImage *)image;
+
 @end

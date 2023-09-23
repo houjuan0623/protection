@@ -6,14 +6,12 @@
 //  Copyright © 2018年 DTF. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 #import <ToygerService/ToygerPublicDefine.h>
 #import <ToygerService/ToygerConfig.h>
 
 #ifdef USE_SENSOR
-
-#import <ToygerService/ToygerSensorHandler.h>
-
+#import "ToygerSensorData.h"
 #endif
 
 @class ToygerServiceInstance;
@@ -94,6 +92,14 @@
 
 - (instancetype)initWithType:(ToygerServiceType)type andExtInfo:(NSDictionary *)extInfo errorPtr:(NSError **)errorPtr NS_DESIGNATED_INITIALIZER;
 
+#ifdef ZDOC
+/**
+ 设置证件扫描配置
+ @param config
+ */
+- (void)setDocConfig:(ToygerDocConfig *)config;
+#endif
+
 /**
  Toyger算法处理图片
 
@@ -105,6 +111,8 @@
  Toyger处理最佳图
  */
 - (void)processBestImage;
+
+- (void)photinusFinish;
 
 #ifdef USE_SENSOR
 

@@ -30,6 +30,8 @@
 
 - (void)setPlayBtnIcon;
 
+- (void)faceDectectComplete;
+
 - (void)handleFaceStateChange:(ToygerMessage)state
                     stateTips:(NSString *)tips
                   actionGuide:(NSString *)guide

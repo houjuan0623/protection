@@ -8,14 +8,20 @@
 
 #import <Foundation/Foundation.h>
 
-NS_ASSUME_NONNULL_BEGIN
-
 @interface DTFSDKConfiguration : NSObject
-@property (nonatomic, strong) NSString *LOG_UPLOAD;
-@property (nonatomic, strong) NSString *LOG_DEBUG_UPLOAD;
-@property (nonatomic, copy) NSString *forceModelDownload;
-@property (nonatomic, copy) NSArray *modelUrlList;
-- (instancetype)initWithString:(NSString *)string;
+
+//原数据
+@property (nonatomic, copy) NSString *NEED_BACKUP_URL;
+@property (nonatomic, copy) NSString *LOG_UPLOAD;
+@property (nonatomic, copy) NSString *LOG_DEBUG_UPLOAD;
+@property (nonatomic, copy) NSString *FORCE_MODEL_DOWNLOAD;
+@property (nonatomic, copy) NSString *URLSESSION_DEGRADE;
+@property (nonatomic, copy) NSArray *MODEL_FILES;
+
+//处理后数据
+@property (nonatomic, assign) BOOL urlSessionDegrade;
+
+- (void)setConfigString:(NSString *)string;
+
 @end
 
-NS_ASSUME_NONNULL_END

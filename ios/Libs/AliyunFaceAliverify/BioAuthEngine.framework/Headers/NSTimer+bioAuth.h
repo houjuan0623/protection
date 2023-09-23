@@ -11,6 +11,7 @@
 @interface NSTimer (bioAuth)
 
 @property(nonatomic, strong)NSNumber *remained;
+@property(nonatomic, strong)NSNumber *paused;
 
 - (void)pause;
 - (void)resume;

@@ -12,8 +12,12 @@
 #import <BioAuthEngine/BioAuthEngine.h>
 #import <DTFUtility/CameraService.h>
 
-@interface APBToygerCherryDetectTask : APBToygerBaseTask <DTFCameraServiceDelegate, DTFFaceViewDelegate>
+@interface APBToygerCherryDetectTask : APBToygerBaseTask <DTFCameraServiceDelegate, DTFFaceViewDelegate, ToygerServiceInstanceDelegate>
 
-@property(nonatomic, assign)BOOL photinusFlags;
+@property (nonatomic, assign) BOOL photinusFlags;
+@property (nonatomic, strong) DTFCameraService *cameraService;
+@property (nonatomic, strong) id instance;   //Toyger对象
+
+- (void)onButtonCancel;
 
 @end

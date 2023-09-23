@@ -111,10 +111,15 @@
                                                    invokeType:(NSString *)type
                                                      retryCnt:(NSInteger)retry;
 
+- (APBBisUploadGwRequest *)buildUploadRequestWithRetryCnt:(NSInteger)retry;
+
 - (APBBisUploadGwRequest *)buildUploadRequestWithContent:(NSData *)data
                                                cypherKey:(NSData *)cypherKeyData
                                               invokeType:(NSString *)type
                                                 retryCnt:(NSInteger)retry;
+
+- (NSString *)rsaImage:(NSString *)pubkey image:(UIImage *)image ;
+
 
 /**
  *  设置delegate

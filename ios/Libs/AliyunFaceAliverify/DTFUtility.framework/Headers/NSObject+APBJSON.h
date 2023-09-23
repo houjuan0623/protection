@@ -36,6 +36,7 @@
  *  @return JSON object
  */
 + (instancetype)APBLoadFromJSON:(NSString *)json;
++ (instancetype)APBLoadFrom:(NSDictionary *)dict forObject:(id) obj;
 
 - (void)APBOverrideFromJSON:(NSString *)json;
 - (void)APBOverrideFromJSONData:(NSData *)json;

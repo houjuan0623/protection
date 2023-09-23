@@ -14,6 +14,7 @@
 #define LOCALVERIFY
 #define USE_SENSOR
 #define HUMMINGBIRD
+#define ZDOC
 
 #import <Foundation/Foundation.h>
 

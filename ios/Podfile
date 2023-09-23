@@ -42,6 +42,12 @@ target 'GradeProtection' do
             config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
         end
       end
+      
+      target.build_configurations.each do |config|
+        # fix xcode15 c++ issue  No template named 'unary_function' in namespace 'std'; did you mean '__unary_function'?
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', '_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION']
+      end
+      
      end
     
   end

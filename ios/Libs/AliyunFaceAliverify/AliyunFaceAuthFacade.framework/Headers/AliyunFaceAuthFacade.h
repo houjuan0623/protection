@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <DTFUtility/ZIMResponse.h>
+#import <DTFUtility/DTFConstant.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

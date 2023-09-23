@@ -100,9 +100,9 @@ const SignInDetailView = () => {
 
             const options = {
                 scale: 1,
-                quality: 100,
+                quality: 80,
                 // filename: 'test',
-                saveFormat: ImageFormat.png,
+                saveFormat: ImageFormat.jpg,
                 maxSize: 1000,
                 backgroundImage: {
                     src: image.path,

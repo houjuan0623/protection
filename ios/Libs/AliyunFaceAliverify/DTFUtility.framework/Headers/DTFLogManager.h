@@ -27,7 +27,6 @@ typedef void (^LogCallback)(NSDictionary *logData);
 -(void)writeLogWithContext:(MPLoggingContext *) context;
 -(void)flushAllLog;
 -(void)setupTimeForCheckFileSize;
--(void)checkLogs;
 - (void)startUploadLog;
 @end
 

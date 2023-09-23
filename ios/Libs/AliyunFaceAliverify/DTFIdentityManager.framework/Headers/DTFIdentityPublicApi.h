@@ -11,6 +11,5 @@
 
 #import <DTFIdentityManager/DTFIdentityManager.h>
 #import <DTFIdentityManager/DTFSdk.h>
-#import <DTFIdentityManager/DTFConstant.h>
 
 #endif /* DTFIdentityPublicApi_h */

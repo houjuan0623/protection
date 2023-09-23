@@ -44,7 +44,7 @@ const TabComponent = () =>
                     options={{
                         tabBarLabel: '公告',
                         tabBarIcon: ({ focused, color, size }) => (
-                            <Image source={Images.tabBar_announce_normal} style={{tintColor: focused ? '#1E67A7' : '#757575'}}/>
+                            <Image source={focused ? Images.tabBar_announce_selected : Images.tabBar_announce_normal} />
                         ),
                     }}
         /> */}
@@ -68,7 +68,7 @@ const TabComponent = () =>
                     options={{
                         tabBarLabel: '我的',
                         tabBarIcon: ({ focused, color, size }) => (
-                            <Image source={Images.tabBar_mine_normal} style={{tintColor: focused ? '#1E67A7' : '#757575'}}/>
+                            <Image source={focused ? Images.tabBar_mine_selected : Images.tabBar_mine_normal} />
                         ),
                     }}
         />

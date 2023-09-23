@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import <BioAuthEngine/AFEStatusBar.h>
 #import <WebKit/WebKit.h>
+#import "APBToygerRemoteConfig.h"
 @protocol AFEWebGuideViewDelegate <NSObject>
 
 - (void)onButtonBegin:(BOOL)suitableType;
@@ -28,6 +29,7 @@
 @property(strong,nonatomic) WKWebView *wkwebView;
 
 @property(nonatomic, assign)BOOL loaded;
+@property(nonatomic, strong)APBToygerAlertConfig *toygerAlertConfig;
 @property(nonatomic, strong)UIViewController *currentViewController;
 
 - (void)setWebGuideViewDelegate:(id<AFEWebGuideViewDelegate>)webGuideViewDeleage;

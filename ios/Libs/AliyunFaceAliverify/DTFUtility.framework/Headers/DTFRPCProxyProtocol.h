@@ -7,7 +7,7 @@
 //
 #import <Foundation/Foundation.h>
 
-typedef void (^rpcCompletionBlock)(BOOL success, NSObject *result);
+typedef void (^rpcCompletionBlock)(NSError *error, NSObject *result);
 typedef void (^DTFRpcCompletionBlock)(NSError *error, NSDictionary *data);
 
 @protocol DTFRPCProxyProtocol <NSObject>
@@ -50,6 +50,17 @@ typedef void (^DTFRpcCompletionBlock)(NSError *error, NSDictionary *data);
 * OCR识别认证
 */
 - (void)zimOCRIdentify:(NSDictionary *)params completionBlock:(DTFRpcCompletionBlock)blk;
+
+/**
+* EKYC OCR识别认证
+*/
+- (void)zimEKYCOCRIdentify:(NSDictionary *)params completionBlock:(DTFRpcCompletionBlock)blk;
+
+/**
+* EKYC OCR确认认证
+*/
+- (void)zimEKYCOCRConfirmIdentify:(NSDictionary *)params completionBlock:(DTFRpcCompletionBlock)blk;
+
 
 
 @end

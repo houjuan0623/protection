@@ -43,25 +43,24 @@
 		69033C5F2A8A178F00E5A47B /* ToygerService.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 69033C5E2A8A178F00E5A47B /* ToygerService.bundle */; };
 		69033C622A8A17A900E5A47B /* APBToygerFacadeSuitable.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 69033C602A8A17A900E5A47B /* APBToygerFacadeSuitable.bundle */; };
 		69033C632A8A17A900E5A47B /* APBToygerFacade.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 69033C612A8A17A900E5A47B /* APBToygerFacade.bundle */; };
-		69033C732A8A19C000E5A47B /* BioAuthEngine.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C662A8A19BF00E5A47B /* BioAuthEngine.framework */; };
-		69033C742A8A19C000E5A47B /* APPSecuritySDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C672A8A19BF00E5A47B /* APPSecuritySDK.framework */; };
-		69033C752A8A19C000E5A47B /* AliyunFaceAuthFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C682A8A19BF00E5A47B /* AliyunFaceAuthFacade.framework */; };
-		69033C762A8A19C000E5A47B /* deviceiOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C692A8A19BF00E5A47B /* deviceiOS.framework */; };
-		69033C772A8A19C000E5A47B /* APBToygerFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6A2A8A19C000E5A47B /* APBToygerFacade.framework */; };
-		69033C782A8A19C000E5A47B /* ToygerNative.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6B2A8A19C000E5A47B /* ToygerNative.framework */; };
-		69033C792A8A19C000E5A47B /* AliyunOSSiOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6C2A8A19C000E5A47B /* AliyunOSSiOS.framework */; };
-		69033C7A2A8A19C000E5A47B /* DTFUtility.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6D2A8A19C000E5A47B /* DTFUtility.framework */; };
-		69033C7B2A8A19C000E5A47B /* OCRDetectSDKForTech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6E2A8A19C000E5A47B /* OCRDetectSDKForTech.framework */; };
-		69033C7C2A8A19C000E5A47B /* DTFNFCIdentityManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C6F2A8A19C000E5A47B /* DTFNFCIdentityManager.framework */; };
-		69033C7D2A8A19C000E5A47B /* ToygerService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C702A8A19C000E5A47B /* ToygerService.framework */; };
-		69033C7E2A8A19C000E5A47B /* MultiFactorFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C712A8A19C000E5A47B /* MultiFactorFacade.framework */; };
-		69033C7F2A8A19C000E5A47B /* DTFIdentityManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C722A8A19C000E5A47B /* DTFIdentityManager.framework */; };
 		69033C9E2A8F46D500E5A47B /* YTXMonitor.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C9B2A8F46D500E5A47B /* YTXMonitor.framework */; };
 		69033C9F2A8F46D500E5A47B /* YTXOperators.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C9C2A8F46D500E5A47B /* YTXOperators.framework */; };
 		69033CA02A8F46D500E5A47B /* ATAuthSDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C9D2A8F46D500E5A47B /* ATAuthSDK.framework */; };
 		69033CA12A8F471300E5A47B /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69033C552A8A158300E5A47B /* Network.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		69033CA62A8F480E00E5A47B /* RNAliOnepass.m in Sources */ = {isa = PBXBuildFile; fileRef = 69033CA52A8F480E00E5A47B /* RNAliOnepass.m */; };
 		693C1F9C2A9351CE00A8A263 /* ATAuthSDK.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 693C1F9B2A9351CE00A8A263 /* ATAuthSDK.bundle */; };
+		6950F1AC2ABE93A300260B64 /* APBToygerFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A02ABE939D00260B64 /* APBToygerFacade.framework */; };
+		6950F1AD2ABE93A300260B64 /* AliyunFaceAuthFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A12ABE939E00260B64 /* AliyunFaceAuthFacade.framework */; };
+		6950F1AE2ABE93A300260B64 /* ToygerService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A22ABE939F00260B64 /* ToygerService.framework */; };
+		6950F1AF2ABE93A300260B64 /* APPSecuritySDK.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A32ABE939F00260B64 /* APPSecuritySDK.framework */; };
+		6950F1B02ABE93A300260B64 /* ToygerNative.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A42ABE93A000260B64 /* ToygerNative.framework */; };
+		6950F1B12ABE93A300260B64 /* OCRDetectSDKForTech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A52ABE93A100260B64 /* OCRDetectSDKForTech.framework */; };
+		6950F1B22ABE93A300260B64 /* DTFUtility.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A62ABE93A100260B64 /* DTFUtility.framework */; };
+		6950F1B32ABE93A300260B64 /* deviceiOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A72ABE93A100260B64 /* deviceiOS.framework */; };
+		6950F1B42ABE93A300260B64 /* DTFIdentityManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A82ABE93A200260B64 /* DTFIdentityManager.framework */; };
+		6950F1B52ABE93A300260B64 /* DTFNFCIdentityManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A92ABE93A200260B64 /* DTFNFCIdentityManager.framework */; };
+		6950F1B62ABE93A300260B64 /* BioAuthEngine.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1AA2ABE93A300260B64 /* BioAuthEngine.framework */; };
+		6950F1B72ABE93A300260B64 /* MultiFactorFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1AB2ABE93A300260B64 /* MultiFactorFacade.framework */; };
 		7699B88040F8A987B510C191 /* libPods-GradeProtection-GradeProtectionTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-GradeProtection-GradeProtectionTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
@@ -124,25 +123,24 @@
 		69033C5E2A8A178F00E5A47B /* ToygerService.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = ToygerService.bundle; path = Libs/AliyunFaceAliverify/ToygerService.framework/ToygerService.bundle; sourceTree = SOURCE_ROOT; };
 		69033C602A8A17A900E5A47B /* APBToygerFacadeSuitable.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = APBToygerFacadeSuitable.bundle; path = Libs/AliyunFaceAliverify/APBToygerFacade.framework/APBToygerFacadeSuitable.bundle; sourceTree = SOURCE_ROOT; };
 		69033C612A8A17A900E5A47B /* APBToygerFacade.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = APBToygerFacade.bundle; path = Libs/AliyunFaceAliverify/APBToygerFacade.framework/APBToygerFacade.bundle; sourceTree = SOURCE_ROOT; };
-		69033C662A8A19BF00E5A47B /* BioAuthEngine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = BioAuthEngine.framework; sourceTree = "<group>"; };
-		69033C672A8A19BF00E5A47B /* APPSecuritySDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = APPSecuritySDK.framework; sourceTree = "<group>"; };
-		69033C682A8A19BF00E5A47B /* AliyunFaceAuthFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = AliyunFaceAuthFacade.framework; sourceTree = "<group>"; };
-		69033C692A8A19BF00E5A47B /* deviceiOS.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = deviceiOS.framework; sourceTree = "<group>"; };
-		69033C6A2A8A19C000E5A47B /* APBToygerFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = APBToygerFacade.framework; sourceTree = "<group>"; };
-		69033C6B2A8A19C000E5A47B /* ToygerNative.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ToygerNative.framework; sourceTree = "<group>"; };
-		69033C6C2A8A19C000E5A47B /* AliyunOSSiOS.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = AliyunOSSiOS.framework; sourceTree = "<group>"; };
-		69033C6D2A8A19C000E5A47B /* DTFUtility.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFUtility.framework; sourceTree = "<group>"; };
-		69033C6E2A8A19C000E5A47B /* OCRDetectSDKForTech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OCRDetectSDKForTech.framework; sourceTree = "<group>"; };
-		69033C6F2A8A19C000E5A47B /* DTFNFCIdentityManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFNFCIdentityManager.framework; sourceTree = "<group>"; };
-		69033C702A8A19C000E5A47B /* ToygerService.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ToygerService.framework; sourceTree = "<group>"; };
-		69033C712A8A19C000E5A47B /* MultiFactorFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = MultiFactorFacade.framework; sourceTree = "<group>"; };
-		69033C722A8A19C000E5A47B /* DTFIdentityManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFIdentityManager.framework; sourceTree = "<group>"; };
 		69033C9B2A8F46D500E5A47B /* YTXMonitor.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = YTXMonitor.framework; sourceTree = "<group>"; };
 		69033C9C2A8F46D500E5A47B /* YTXOperators.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = YTXOperators.framework; sourceTree = "<group>"; };
 		69033C9D2A8F46D500E5A47B /* ATAuthSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ATAuthSDK.framework; sourceTree = "<group>"; };
 		69033CA42A8F480E00E5A47B /* RNAliOnepass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RNAliOnepass.h; sourceTree = "<group>"; };
 		69033CA52A8F480E00E5A47B /* RNAliOnepass.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RNAliOnepass.m; sourceTree = "<group>"; };
 		693C1F9B2A9351CE00A8A263 /* ATAuthSDK.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = ATAuthSDK.bundle; path = Libs/AliyunOnepass/ATAuthSDK.framework/ATAuthSDK.bundle; sourceTree = SOURCE_ROOT; };
+		6950F1A02ABE939D00260B64 /* APBToygerFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = APBToygerFacade.framework; sourceTree = "<group>"; };
+		6950F1A12ABE939E00260B64 /* AliyunFaceAuthFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = AliyunFaceAuthFacade.framework; sourceTree = "<group>"; };
+		6950F1A22ABE939F00260B64 /* ToygerService.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ToygerService.framework; sourceTree = "<group>"; };
+		6950F1A32ABE939F00260B64 /* APPSecuritySDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = APPSecuritySDK.framework; sourceTree = "<group>"; };
+		6950F1A42ABE93A000260B64 /* ToygerNative.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ToygerNative.framework; sourceTree = "<group>"; };
+		6950F1A52ABE93A100260B64 /* OCRDetectSDKForTech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = OCRDetectSDKForTech.framework; sourceTree = "<group>"; };
+		6950F1A62ABE93A100260B64 /* DTFUtility.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFUtility.framework; sourceTree = "<group>"; };
+		6950F1A72ABE93A100260B64 /* deviceiOS.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = deviceiOS.framework; sourceTree = "<group>"; };
+		6950F1A82ABE93A200260B64 /* DTFIdentityManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFIdentityManager.framework; sourceTree = "<group>"; };
+		6950F1A92ABE93A200260B64 /* DTFNFCIdentityManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFNFCIdentityManager.framework; sourceTree = "<group>"; };
+		6950F1AA2ABE93A300260B64 /* BioAuthEngine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = BioAuthEngine.framework; sourceTree = "<group>"; };
+		6950F1AB2ABE93A300260B64 /* MultiFactorFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = MultiFactorFacade.framework; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = GradeProtection/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-GradeProtection-GradeProtectionTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GradeProtection-GradeProtectionTests.release.xcconfig"; path = "Target Support Files/Pods-GradeProtection-GradeProtectionTests/Pods-GradeProtection-GradeProtectionTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -161,47 +159,46 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				69033C752A8A19C000E5A47B /* AliyunFaceAuthFacade.framework in Frameworks */,
 				69033BF62A85C6D100E5A47B /* CoreMedia.framework in Frameworks */,
-				69033C7E2A8A19C000E5A47B /* MultiFactorFacade.framework in Frameworks */,
-				69033C762A8A19C000E5A47B /* deviceiOS.framework in Frameworks */,
 				69033C1B2A85D44D00E5A47B /* libc++.tbd in Frameworks */,
 				69033C1E2A85D48200E5A47B /* libz.1.2.8.tbd in Frameworks */,
+				6950F1B72ABE93A300260B64 /* MultiFactorFacade.framework in Frameworks */,
 				69033C9F2A8F46D500E5A47B /* YTXOperators.framework in Frameworks */,
-				69033C7D2A8A19C000E5A47B /* ToygerService.framework in Frameworks */,
-				69033C7A2A8A19C000E5A47B /* DTFUtility.framework in Frameworks */,
-				69033C742A8A19C000E5A47B /* APPSecuritySDK.framework in Frameworks */,
 				69033CA02A8F46D500E5A47B /* ATAuthSDK.framework in Frameworks */,
 				69033CA12A8F471300E5A47B /* Network.framework in Frameworks */,
 				69033BEE2A85C6AD00E5A47B /* QuartzCore.framework in Frameworks */,
 				69033C072A85C71C00E5A47B /* MobileCoreServices.framework in Frameworks */,
 				69033C0C2A85C73200E5A47B /* ReplayKit.framework in Frameworks */,
-				69033C772A8A19C000E5A47B /* APBToygerFacade.framework in Frameworks */,
 				69033C1A2A85D43D00E5A47B /* libz.tbd in Frameworks */,
 				69033C0A2A85C72B00E5A47B /* AdSupport.framework in Frameworks */,
 				69033BFC2A85C6E700E5A47B /* WebKit.framework in Frameworks */,
 				69033C9E2A8F46D500E5A47B /* YTXMonitor.framework in Frameworks */,
 				69033C1C2A85D45700E5A47B /* libc++.1.tbd in Frameworks */,
+				6950F1AC2ABE93A300260B64 /* APBToygerFacade.framework in Frameworks */,
 				69033BE42A85C67F00E5A47B /* CoreGraphics.framework in Frameworks */,
-				69033C782A8A19C000E5A47B /* ToygerNative.framework in Frameworks */,
 				69033BF82A85C6D800E5A47B /* CoreMotion.framework in Frameworks */,
+				6950F1B42ABE93A300260B64 /* DTFIdentityManager.framework in Frameworks */,
+				6950F1B32ABE93A300260B64 /* deviceiOS.framework in Frameworks */,
 				69033C192A85D41300E5A47B /* libresolv.tbd in Frameworks */,
-				69033C7F2A8A19C000E5A47B /* DTFIdentityManager.framework in Frameworks */,
+				6950F1B22ABE93A300260B64 /* DTFUtility.framework in Frameworks */,
 				69033C032A85C71000E5A47B /* AudioToolbox.framework in Frameworks */,
-				69033C732A8A19C000E5A47B /* BioAuthEngine.framework in Frameworks */,
 				69033C052A85C71600E5A47B /* CFNetwork.framework in Frameworks */,
 				69033C1D2A85D46400E5A47B /* libc++abi.tbd in Frameworks */,
-				69033C7C2A8A19C000E5A47B /* DTFNFCIdentityManager.framework in Frameworks */,
 				69033BFA2A85C6E000E5A47B /* AVFoundation.framework in Frameworks */,
+				6950F1B12ABE93A300260B64 /* OCRDetectSDKForTech.framework in Frameworks */,
+				6950F1B52ABE93A300260B64 /* DTFNFCIdentityManager.framework in Frameworks */,
 				69033BEC2A85C6A500E5A47B /* CoreTelephony.framework in Frameworks */,
+				6950F1B02ABE93A300260B64 /* ToygerNative.framework in Frameworks */,
 				69033BE62A85C68A00E5A47B /* Accelerate.framework in Frameworks */,
-				69033C792A8A19C000E5A47B /* AliyunOSSiOS.framework in Frameworks */,
 				69033BF22A85C6BE00E5A47B /* CoreLocation.framework in Frameworks */,
 				69033BE82A85C69400E5A47B /* SystemConfiguration.framework in Frameworks */,
+				6950F1AD2ABE93A300260B64 /* AliyunFaceAuthFacade.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-GradeProtection.a in Frameworks */,
 				69033BF02A85C6B500E5A47B /* CoreFoundation.framework in Frameworks */,
-				69033C7B2A8A19C000E5A47B /* OCRDetectSDKForTech.framework in Frameworks */,
 				69033BEA2A85C69D00E5A47B /* AssetsLibrary.framework in Frameworks */,
+				6950F1AE2ABE93A300260B64 /* ToygerService.framework in Frameworks */,
+				6950F1B62ABE93A300260B64 /* BioAuthEngine.framework in Frameworks */,
+				6950F1AF2ABE93A300260B64 /* APPSecuritySDK.framework in Frameworks */,
 				69033BF42A85C6C700E5A47B /* ImageIO.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -277,19 +274,18 @@
 		69033BC82A85C5A200E5A47B /* AliyunFaceAliverify */ = {
 			isa = PBXGroup;
 			children = (
-				69033C682A8A19BF00E5A47B /* AliyunFaceAuthFacade.framework */,
-				69033C6C2A8A19C000E5A47B /* AliyunOSSiOS.framework */,
-				69033C6A2A8A19C000E5A47B /* APBToygerFacade.framework */,
-				69033C672A8A19BF00E5A47B /* APPSecuritySDK.framework */,
-				69033C662A8A19BF00E5A47B /* BioAuthEngine.framework */,
-				69033C692A8A19BF00E5A47B /* deviceiOS.framework */,
-				69033C722A8A19C000E5A47B /* DTFIdentityManager.framework */,
-				69033C6F2A8A19C000E5A47B /* DTFNFCIdentityManager.framework */,
-				69033C6D2A8A19C000E5A47B /* DTFUtility.framework */,
-				69033C712A8A19C000E5A47B /* MultiFactorFacade.framework */,
-				69033C6E2A8A19C000E5A47B /* OCRDetectSDKForTech.framework */,
-				69033C6B2A8A19C000E5A47B /* ToygerNative.framework */,
-				69033C702A8A19C000E5A47B /* ToygerService.framework */,
+				6950F1A12ABE939E00260B64 /* AliyunFaceAuthFacade.framework */,
+				6950F1A02ABE939D00260B64 /* APBToygerFacade.framework */,
+				6950F1A32ABE939F00260B64 /* APPSecuritySDK.framework */,
+				6950F1AA2ABE93A300260B64 /* BioAuthEngine.framework */,
+				6950F1A72ABE93A100260B64 /* deviceiOS.framework */,
+				6950F1A82ABE93A200260B64 /* DTFIdentityManager.framework */,
+				6950F1A92ABE93A200260B64 /* DTFNFCIdentityManager.framework */,
+				6950F1A62ABE93A100260B64 /* DTFUtility.framework */,
+				6950F1AB2ABE93A300260B64 /* MultiFactorFacade.framework */,
+				6950F1A52ABE93A100260B64 /* OCRDetectSDKForTech.framework */,
+				6950F1A42ABE93A000260B64 /* ToygerNative.framework */,
+				6950F1A22ABE939F00260B64 /* ToygerService.framework */,
 			);
 			path = AliyunFaceAliverify;
 			sourceTree = "<group>";
@@ -767,6 +763,7 @@
 					"-lc++",
 					"-framework",
 					"\"YTXOperators\"",
+					"-ld64",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.kingduns.cpjd.gat;
 				PRODUCT_NAME = GradeProtection;
@@ -799,6 +796,7 @@
 					"-lc++",
 					"-framework",
 					"\"YTXOperators\"",
+					"-ld64",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.kingduns.cpjd.gat;
 				PRODUCT_NAME = GradeProtection;

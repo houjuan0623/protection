@@ -15,12 +15,11 @@
 #import <ToygerService/ToygerFaceFrame.h>
 #import <ToygerService/ToygerDocFrame.h>
 #import <ToygerService/ToygerFrame.h>
+#import <UIKit/UIKit.h>
 
 #endif /* ToygerService_h */
 
-#import <ToygerService/ToygerSensorHandler.h>
-#import <ToygerService/ToygerSensorData.h>
-#import <UIKit/UIKit.h>
+
 
 //! Project version number for ToygerService.
 FOUNDATION_EXPORT double ToygerServiceVersionNumber;

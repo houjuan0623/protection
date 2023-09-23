@@ -22,6 +22,7 @@
 @property (nonatomic,strong) NSString* retCodeSub ;
 @property (nonatomic,strong) NSString* retMessageSub ;
 @property (nonatomic,strong) NSString* WishContent;//retMessageSub ;
+@property (nonatomic,strong) NSString *ImageCount;
 
 + (Class)extParamsElementClass;
 @end

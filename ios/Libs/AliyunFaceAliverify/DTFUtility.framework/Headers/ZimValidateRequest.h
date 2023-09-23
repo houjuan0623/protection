@@ -21,6 +21,7 @@
 @property(nonatomic, strong) NSDictionary* wishDict;
 @property(nonatomic, strong) NSArray* wishVideoUrl;
 @property(nonatomic, strong) NSArray* wishAudioUrl;
+@property (nonatomic,strong) NSString* originAliyunEncToken;
 
 + (Class)bizDataElementClass;
 @end

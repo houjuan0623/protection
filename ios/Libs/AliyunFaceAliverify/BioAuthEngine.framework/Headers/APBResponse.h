@@ -14,7 +14,9 @@
 typedef enum {
     APB_RESULT_SUCCESS                      = 500,      //操作成功(不弹框)
     APB_RESULT_SUCCESS_VALIDATE_UPLOAD      = 501,      //操作成功(不弹框)，合并上传
-    
+    APB_RESULT_SUCCESS_VALIDATE_OCRUPLOAD   = 502,      //EKYC OCR识别
+    APB_RESULT_SUCCESS_VALIDATE_OCRUPLOAD_CONFIRM   = 503,      //EKYC OCR确认
+
     APB_RESULT_CAMERA_PERMISSION_DENIED     = 100,      //无摄像头权限(弹框)
     APB_RESULT_CAMERA_DEVICE_UNSUPPORTED    = 101,      //摄像头不支持(弹框)
     APB_RESULT_CAMERA_CPU_UNSUPPORTED       = 102,      //CPU不支持(弹框)

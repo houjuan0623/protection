@@ -36,4 +36,14 @@
  */
 @property (nonatomic, assign) BOOL isCopy;
 
+@property(nonatomic, assign) float topScore;
+@property(nonatomic, assign) float bottomScore;
+@property(nonatomic, assign) float leftScore;
+@property(nonatomic, assign) float rightScore;
+
+@property(nonatomic, assign) BOOL topOK;
+@property(nonatomic, assign) BOOL bottomOK;
+@property(nonatomic, assign) BOOL leftOK;
+@property(nonatomic, assign) BOOL rightOK;
+
 @end
