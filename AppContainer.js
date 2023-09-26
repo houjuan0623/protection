@@ -20,6 +20,7 @@ import FeedbackDetailView from './app/views/feedback/feedbackDetail';
 import FeedbackAddView from './app/views/feedback/feedbackAdd';
 import SignInStatistics from './app/views/signIn/signInStatistics';
 import SignInStatisticsDetail from './app/views/signIn/signInStatisticsDetail';
+import AnnounceView from './app/views/announce';
 import { navigationRef } from './RootNavigation';
 
 
@@ -40,14 +41,14 @@ const TabComponent = () =>
                         ),
                     }}
         />
-        {/* <Tab.Screen name={'GP_announce'} component={SignInListView}
+        <Tab.Screen name={'GP_announce'} component={AnnounceView}
                     options={{
                         tabBarLabel: '公告',
                         tabBarIcon: ({ focused, color, size }) => (
                             <Image source={focused ? Images.tabBar_announce_selected : Images.tabBar_announce_normal} />
                         ),
                     }}
-        /> */}
+        />
         <Tab.Screen name={'GP_signIn'} component={SignInListView}
                     options={{
                         tabBarLabel: '项目签到',
@@ -56,14 +57,14 @@ const TabComponent = () =>
                         ),
                     }}
         />
-        {/* <Tab.Screen name={'GP_feedback'} component={FeedbackView}
+        <Tab.Screen name={'GP_feedback'} component={FeedbackAddView}
                     options={{
                         tabBarLabel: '问题反馈',
                         tabBarIcon: ({ focused, color, size }) => (
                             <Image source={focused ? Images.tabBar_feedback_selected : Images.tabBar_feedback_normal} />
                         ),
                     }}
-        /> */}
+        />
         <Tab.Screen name={'GP_mine'} component={MineView}
                     options={{
                         tabBarLabel: '我的',
@@ -146,7 +147,7 @@ const AppContainer = () => {
 
                 <Stack.Screen name={'GP_feedbackListView'} component={FeedbackListView}/>
                 <Stack.Screen name={'GP_feedbackDetailView'} component={FeedbackDetailView}/>
-                <Stack.Screen name={'GP_feedbackAddView'} component={FeedbackAddView}/>
+                {/* <Stack.Screen name={'GP_feedbackAddView'} component={FeedbackAddView}/> */}
 
             </Stack.Navigator>
         </NavigationContainer>

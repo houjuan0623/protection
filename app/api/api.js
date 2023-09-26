@@ -61,6 +61,13 @@ export const ApiPath = {
     // 获取证书编号和等级
     getCertificateInfo: baseUrl + '/gonganlfy/sys/jigouPerson/getCertificateInfo',
 
+    // 新增问题反馈
+    saveProblemFeedback: baseUrl + '/gonganlfy/sys/problemFeedback/save',
+    // 问题反馈记录
+    appProblemListList: baseUrl + '/gonganlfy/sys/problemFeedback/appProblemList',
+    // 问题反馈详情
+    problemDetail: baseUrl + '/gonganlfy/sys/problemFeedback/problemDetail',
+
     //  // 项目列表 gonganzyl  内网
     //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
     //  // 签到

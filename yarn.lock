@@ -6535,6 +6535,11 @@ react-native-image-marker@^1.1.0:
   resolved "https://registry.npmmirror.com/react-native-image-marker/-/react-native-image-marker-1.1.0.tgz#28154442ef7ed89d3ee5cc3070bde8d7e8ad3688"
   integrity sha512-Xr0txDhvog1XhT+qNpw7Kscg/D6gdegFBnjW/WRWTykABvyLBvcLM7BCfgqe13xhv7cXF9S5GcyGVyrMmwRs9A==
 
+react-native-image-picker@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.npmmirror.com/react-native-image-picker/-/react-native-image-picker-7.0.0.tgz#0a03b777751e7ae3f1a7190ddf33a6c9c52db135"
+  integrity sha512-eiDj0mJUPivranQJX/pwkGf/Ar9QrQ+BF3y0D8frHU3S7U86IGOnOzHN7Wh6ofXEnafRij0TpmRCdrSebBMV+Q==
+
 react-native-image-viewing@^0.2.2:
   version "0.2.2"
   resolved "https://registry.npmmirror.com/react-native-image-viewing/-/react-native-image-viewing-0.2.2.tgz#fb26e57d7d3d9ce4559a3af3d244387c0367242b"

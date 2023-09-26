@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import {
+    Alert,
     Image, Platform,
     ScrollView,
     StyleSheet,
@@ -17,6 +18,8 @@ import Toast from '../../components/toast/Toast';
 import _ from 'lodash';
 import ImageView from 'react-native-image-viewing';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {launchImageLibrary} from 'react-native-image-picker';
+import { ApiPath, PostAxios, UploadFile } from '../../api/api';
 
 const FeedbackAddView = () => {
 
@@ -24,6 +27,13 @@ const FeedbackAddView = () => {
     useEffect(() => {
         navigation.setOptions({
             title: '问题反馈',
+             headerRight: () => <View style={{marginRight: 12}}>
+                <TouchableOpacity onPress={() => {
+                    navigation.navigate('GP_feedbackListView');
+                }}>
+                    <Text style={{fontSize: 16, color: '#666'}}>反馈记录</Text>
+                </TouchableOpacity>
+            </View>,
         });
     }, [navigation]);
     const route = useRoute();
@@ -43,24 +53,34 @@ const FeedbackAddView = () => {
 
     const [showImageIndex, setShowImageIndex] = useState(0);
 
+    const [contact, setContact] = useState('');
 
     const onAddImage = async () => {
         if (images.length === maxImagesCount + 1) {
             Toast.show(`最多上传${maxImagesCount}张`);
             return;
         }
-       const res = await ImagePicker.openPicker({
-            multiple: true,
-            maxFiles: maxImagesCount - (images.length - 1),
+    //    const res = await ImagePicker.openPicker({
+    //         multiple: true,
+    //         maxFiles: maxImagesCount - (images.length - 1),
+    //         mediaType: 'photo',
+    //     });
+        
+        const res = await launchImageLibrary({
             mediaType: 'photo',
-        });
-
+            selectionLimit: maxImagesCount - (images.length - 1),
+        })
+        console.log(res)
+        let assets = res.assets || []
         let pathArr = [];
-        res.forEach(e => pathArr.push(e.path));
+        assets.forEach(e => pathArr.push(e.uri));
 
         let newArr = images;
         newArr = newArr.concat(pathArr);
         console.log(newArr);
+        if (newArr.length > 4) {
+            newArr = newArr.slice(-5)
+        }
         setImages(newArr);
     };
 
@@ -74,26 +94,92 @@ const FeedbackAddView = () => {
     };
 
     const onShowModal = (i) => {
-        let newImageSource = [];
-        let newArr = _.cloneDeep(images);
-        newArr.splice(0, 1);
-        newArr.forEach(e => newImageSource.push({uri: Platform.OS === 'android' ? `file://${e}` : e}));
+        // let newImageSource = [];
+        // let newArr = _.cloneDeep(images);
+        // newArr.splice(0, 1);
+        // newArr.forEach(e => newImageSource.push({uri: e}));
 
-        let showIndex = i - 1;
-        console.log(newImageSource);
-        console.log(showIndex);
-        setImageSource(newImageSource);
-        setShowImageIndex(showIndex);
-        setIsShowModal(true);
+        // let showIndex = i;
+        // console.log(newImageSource.length);
+        // console.log(showIndex);
+        // setImageSource(newImageSource);
+        // setShowImageIndex(showIndex);
+        // setIsShowModal(true);
     };
 
 
-    if (route.params.typeIndex === 0) {
+    const onSure = () => {
+        if (!content) {
+            Toast.show('请输入问题描述')
+            return
+        }
+        if (content.length < 10) {
+            Toast.show('问题描述至少10个字')
+            return
+        }
+
+        Alert.alert(
+            '提示',
+            '确认提交吗？',
+            [
+              {text: '取消', onPress: () => console.log('Cancel Pressed'), style: 'cancel'},
+              {text: '确认', onPress: async () => {
+                let problemImages = []
+                if (images.length > 1) {
+                    // 上传图片
+                    Toast.showLoading('正在上传图片...')
+                    for (let index = 1; index < images.length - 1; index++) {
+                        const element = images[index];
+                        try {
+                            const res = await UploadFile({uri: element});
+                            // Toast.hide()
+                            if (res.code === 200) {
+                                const fileId = res.msg
+                                problemImages.push(fileId)
+                            } else {
+                                Toast.show('图片上传失败')
+                            }
+                        } catch (error) {
+                            console.log(error)
+                            Toast.show('服务端异常')
+                        }
+                    }
+                }  
+                console.log(problemImages)
+                // Toast.hide()
+                Toast.showOnlyLoading()
+                try {
+                    const res = await PostAxios(ApiPath.saveProblemFeedback, {
+                        content: content,
+                        problemImage: problemImages.join(','),
+                        contact: contact,
+                        type: 0,
+                    })
+                    if (res.code === 200) {
+                        Toast.show('反馈成功')
+                        setImages([''])
+                        setImageSource([])
+                        setShowImageIndex(0)
+                        setContent('')
+                        setContact('')
+                    } else {
+                        Toast.show(res.msg)
+                    }
+                } catch (error) {
+                    Toast.show('服务端异常')
+                }
+              }},
+            ]
+          )
+    }
+
+
+    // if (route.params.typeIndex === 0) {
         return (
             <View style={{flex: 1, backgroundColor: '#f5f5f5'}}>
                 <ScrollView>
                     <Text style={styles.title}>
-                        {'功能异常'}
+                        {'问题类型：功能异常'}
                     </Text>
                     <View style={styles.container}>
                         <Text style={[styles.title, {marginLeft: 0, marginTop: 0}]}>
@@ -139,7 +225,7 @@ const FeedbackAddView = () => {
                                     return (
                                         <TouchableWithoutFeedback key={i} onPress={() => onShowModal(i)}>
                                             <View>
-                                                <Image style={styles.image} source={{uri: Platform.OS === 'android' ? `file://${uri}` : uri}}/>
+                                                <Image style={styles.image} source={{uri: uri}}/>
                                                 <TouchableOpacity style={styles.closeContainer}
                                                                   hitSlop={{top: 10, left: 10, right: 10, bottom: 10}}
                                                                   onPress={() => onDeleteImage(i)}
@@ -153,10 +239,30 @@ const FeedbackAddView = () => {
                             }
                         </View>
                     </View>
+
+                    <View style={styles.container}>
+                        <Text style={[styles.title, {marginLeft: 0, marginTop: 0, marginBottom: 0}]}>
+                            {'联系电话'}
+                        </Text>   
+                        <TextInput
+                            style={[styles.input, {height: 40, paddingBottom: 0, borderBottomColor: '#F0F0F0', borderBottomWidth: 1}]}
+                            placeholder={'选填，请填写您的手机号码'}
+                            placeholderTextColor={'#999'}
+                            value={contact}
+                            keyboardType='number-pad'
+                            onChangeText={text => {
+                                setContact(text);
+                            }}
+                            maxLength={11}
+                        />
+                        <Text style={{color: '#777777', fontSize: 13, marginTop: 8}}>
+                            如果您选择填写联系方式，该信息将同步至开发者
+                        </Text>
+                    </View>
                 </ScrollView>
 
-                <TouchableOpacity>
-                    <View style={{marginVertical: 20, marginHorizontal: 10, height: 45, backgroundColor: '#1E67A7',
+                <TouchableOpacity onPress={onSure}>
+                    <View style={{marginVertical: 20, marginHorizontal: 10, height: 50, backgroundColor: '#1E67A7',
                         justifyContent: 'center', alignItems: 'center', borderRadius: 8,
                     }}>
                         <Text style={{color: '#fff', fontSize: 18}}>
@@ -183,42 +289,42 @@ const FeedbackAddView = () => {
                 />
             </View>
         );
-    }
+    // }
 
-    return (
-        <View style={{flex: 1, backgroundColor: '#f5f5f5'}}>
-            <ScrollView>
-                <Text style={styles.title}>
-                    {'产品建议'}
-                </Text>
-                <View style={styles.container}>
-                    {/*<Text style={[styles.title, {marginLeft: 0, marginTop: 0}]}>*/}
-                    {/*    {'问题描述'}*/}
-                    {/*</Text>*/}
-                    <TextInput
-                        multiline={true}
-                        style={styles.input}
-                        placeholder={'请输入您的建议和意见'}
-                        placeholderTextColor={'#999'}
-                        value={content}
-                        onChangeText={text => {
-                            setContent(text);
-                        }}
-                    />
-                </View>
-            </ScrollView>
+    // return (
+    //     <View style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+    //         <ScrollView>
+    //             <Text style={styles.title}>
+    //                 {'产品建议'}
+    //             </Text>
+    //             <View style={styles.container}>
+    //                 {/*<Text style={[styles.title, {marginLeft: 0, marginTop: 0}]}>*/}
+    //                 {/*    {'问题描述'}*/}
+    //                 {/*</Text>*/}
+    //                 <TextInput
+    //                     multiline={true}
+    //                     style={styles.input}
+    //                     placeholder={'请输入您的建议和意见'}
+    //                     placeholderTextColor={'#999'}
+    //                     value={content}
+    //                     onChangeText={text => {
+    //                         setContent(text);
+    //                     }}
+    //                 />
+    //             </View>
+    //         </ScrollView>
 
-            <TouchableOpacity>
-                <View style={{marginVertical: 20, marginHorizontal: 10, height: 45, backgroundColor: '#1E67A7',
-                    justifyContent: 'center', alignItems: 'center', borderRadius: 8,
-                }}>
-                    <Text style={{color: '#fff', fontSize: 18}}>
-                        提交
-                    </Text>
-                </View>
-            </TouchableOpacity>
-        </View>
-    );
+    //         <TouchableOpacity>
+    //             <View style={{marginVertical: 20, marginHorizontal: 10, height: 45, backgroundColor: '#1E67A7',
+    //                 justifyContent: 'center', alignItems: 'center', borderRadius: 8,
+    //             }}>
+    //                 <Text style={{color: '#fff', fontSize: 18}}>
+    //                     提交
+    //                 </Text>
+    //             </View>
+    //         </TouchableOpacity>
+    //     </View>
+    // );
 
 };
 
@@ -242,6 +348,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         paddingBottom: 30,
         height: 180,
+        textAlignVertical: 'top'
     },
     count: {
         position: 'absolute',
