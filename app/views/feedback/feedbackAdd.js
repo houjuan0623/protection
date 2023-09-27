@@ -19,7 +19,8 @@ import _ from 'lodash';
 import ImageView from 'react-native-image-viewing';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {launchImageLibrary} from 'react-native-image-picker';
-import { ApiPath, PostAxios, UploadFile } from '../../api/api';
+import { ApiPath, GetAxios, PostAxios, UploadFile } from '../../api/api';
+import { getUserInfo } from '../../storage';
 
 const FeedbackAddView = () => {
 
@@ -54,6 +55,23 @@ const FeedbackAddView = () => {
     const [showImageIndex, setShowImageIndex] = useState(0);
 
     const [contact, setContact] = useState('');
+
+    useEffect(() => {
+        fetchData()
+    }, [])
+
+    // const getLocal = async () => {
+    //     let userInfo = await getUserInfo()
+    // }
+
+    const fetchData = async () => {
+        const res = await GetAxios(ApiPath.getCurrentUserInfo);
+
+        if (res.code === 200) {
+            let data = res.data
+            setContact(data.mobile || '')
+        }
+    }
 
     const onAddImage = async () => {
         if (images.length === maxImagesCount + 1) {
@@ -254,10 +272,11 @@ const FeedbackAddView = () => {
                                 setContact(text);
                             }}
                             maxLength={11}
+                            editable={false}
                         />
-                        <Text style={{color: '#777777', fontSize: 13, marginTop: 8}}>
+                        {/* <Text style={{color: '#777777', fontSize: 13, marginTop: 8}}>
                             如果您选择填写联系方式，该信息将同步至开发者
-                        </Text>
+                        </Text> */}
                     </View>
                 </ScrollView>
 

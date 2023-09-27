@@ -184,7 +184,7 @@ function GetAxios(url, data) {
 function UploadFile(data) {
    
     let formData = new FormData();
-    let file = {uri: data.uri, type: 'application/octet-stream', name: 'image.png'};
+    let file = {uri: data.uri, type: 'image/jpeg', name: 'image.jpg'};
     formData.append('file', file);
     return axios({
         method: 'POST',

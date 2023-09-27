@@ -68,8 +68,10 @@ const SignInDetailView = () => {
             Toast.show('请先拍摄照片')
             return
         }
+       
         try {
             const fileId = await uploadImage(fileUrl)
+
             if (!fileId) { return }
             let paramsData = route.params.paramsData
             paramsData['signRemark'] = remarks
@@ -110,6 +112,7 @@ const SignInDetailView = () => {
                 watermarkTexts: [
                     {
                         text:`${moment().format('llll')}\n${route.params.paramsData.signAddress}\n${`被测单位: ${route.params.itemData.evaluatedUnitName}`}`,
+                        // text: 'test',
                         positionOptions: {
                             position: Position.bottomCenter,
                             // x:20,
