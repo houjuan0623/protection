@@ -128,7 +128,7 @@ const FeedbackAddView = () => {
                 if (images.length > 1) {
                     // 上传图片
                     Toast.showLoading('正在上传图片...')
-                    for (let index = 1; index < images.length - 1; index++) {
+                    for (let index = 1; index < images.length; index++) {
                         const element = images[index];
                         try {
                             const res = await UploadFile({uri: element});

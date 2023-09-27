@@ -42,15 +42,18 @@ const FeedbackDetailView = () => {
         })
 
         let item = res.data || {}
-        let problemImage = item.problemImage || ''
-        let arr = problemImage.split(',')
-        let images = []
-        arr.forEach(element => {
-            images.push(`${IMAGE_BASE_URL}?id=${element}`)
-        });
-        console.log(images)
         setItem(item)
-        setImages(images)
+
+        let problemImage = item.problemImage || ''
+        if (problemImage) {
+            let arr = problemImage.split(',')
+            let images = []
+            arr.forEach(element => {
+                images.push(`${IMAGE_BASE_URL}?id=${element}`)
+            });
+            console.log(images)
+            setImages(images)
+        }
     }
 
     return (
