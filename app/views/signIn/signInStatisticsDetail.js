@@ -27,7 +27,7 @@ const SignInStatisticsDetail = () => {
     
 
     useEffect(() => {
-        getAuthToken()
+        // getAuthToken()
         fetchData()
     }, [])
 
@@ -42,6 +42,7 @@ const SignInStatisticsDetail = () => {
     }
 
     const fetchData = async () => {
+        await getAuthToken()
         const res = await GetAxios(ApiPath.queryClockDetail, {
             id: route.params.id 
         })

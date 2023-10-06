@@ -23,6 +23,7 @@ import moment from "moment";
 import { ApiPath, PostAxios, UploadFile } from "../../api/api";
 import Toast from '../../components/toast/Toast';
 import AppBottomView from '../../components/appBottomView';
+import {launchCamera} from 'react-native-image-picker';
 
 const SignInDetailView = () => {
 
@@ -95,9 +96,15 @@ const SignInDetailView = () => {
     }
 
     const onCameraPhoto = () => {
-        ImagePicker.openCamera({
-            mediaType: 'photo',
-        }).then(image => {
+        
+        // ImagePicker.openCamera({
+        //     mediaType: 'photo',
+        // }).then(image => {
+        launchCamera({
+
+        }).then(res => {
+            let assets = res.assets || []
+            let image = assets[0]
             console.log(image);
 
             const options = {
@@ -107,7 +114,7 @@ const SignInDetailView = () => {
                 saveFormat: ImageFormat.jpg,
                 maxSize: 1000,
                 backgroundImage: {
-                    src: image.path,
+                    src: image.uri,
                 },
                 watermarkTexts: [
                     {
@@ -115,11 +122,8 @@ const SignInDetailView = () => {
                         // text: 'test',
                         positionOptions: {
                             position: Position.bottomCenter,
-                            // x:20,
-                            // y:20,
                         },
                         style: {
-                            // textAlign: 'right',
                             color: '#FF6A08',
                             // fontName: 'Arial',
                             fontSize: Platform.OS === 'ios' ? 40 : 10,

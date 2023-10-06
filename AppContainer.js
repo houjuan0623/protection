@@ -41,14 +41,14 @@ const TabComponent = () =>
                         ),
                     }}
         />
-        <Tab.Screen name={'GP_announce'} component={AnnounceView}
+        {/* <Tab.Screen name={'GP_announce'} component={AnnounceView}
                     options={{
                         tabBarLabel: '公告',
                         tabBarIcon: ({ focused, color, size }) => (
                             <Image source={focused ? Images.tabBar_announce_selected : Images.tabBar_announce_normal} />
                         ),
                     }}
-        />
+        /> */}
         <Tab.Screen name={'GP_signIn'} component={SignInListView}
                     options={{
                         tabBarLabel: '项目签到',
@@ -57,14 +57,14 @@ const TabComponent = () =>
                         ),
                     }}
         />
-        <Tab.Screen name={'GP_feedback'} component={FeedbackAddView}
+        {/* <Tab.Screen name={'GP_feedback'} component={FeedbackAddView}
                     options={{
                         tabBarLabel: '问题反馈',
                         tabBarIcon: ({ focused, color, size }) => (
                             <Image source={focused ? Images.tabBar_feedback_selected : Images.tabBar_feedback_normal} />
                         ),
                     }}
-        />
+        /> */}
         <Tab.Screen name={'GP_mine'} component={MineView}
                     options={{
                         tabBarLabel: '我的',
