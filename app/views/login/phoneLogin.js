@@ -184,7 +184,8 @@ const PhoneLogin = () => {
             appId: APP_ID,
             password: code,
             phone: phone,
-            deviceType: 'app'
+            deviceType: 'app',
+            username: phone,
         }, false)
 
         if (res.code === 200) {
@@ -203,7 +204,7 @@ const PhoneLogin = () => {
                 // {"code": 401, "msg": "请使用人脸验证登录!"}
                 faceLogin()
             } else {
-                Toast.show(res.msg)
+                Toast.show(res.msg || '登录失败')
             }    
         }
 

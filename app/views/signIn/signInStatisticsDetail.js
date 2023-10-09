@@ -111,7 +111,8 @@ const SignInStatisticsDetail = () => {
                 <Text style={styles.sectionTitle}>
                     签到图片
                 </Text>
-                <TouchableWithoutFeedback onPress={() => {
+                <TouchableWithoutFeedback onPress={async () => {
+                    await getAuthToken()
                     setIsShowModal(true)
                 }}>
                     <FastImage style={{borderRadius: 4, width: 100, height: 100, marginTop: 10, backgroundColor: '#f5f5f5'}}
@@ -135,13 +136,15 @@ const SignInStatisticsDetail = () => {
                 {renderRemarks()}
                 {renderImages()}
             </ScrollView>
-
-            <ImageView
-                images={[{uri: `${IMAGE_BASE_URL}?id=${itemData.signPhoto}`, headers: headers}]}
-                imageIndex={0}
-                visible={isShowModal}
-                onRequestClose={() => setIsShowModal(false)}
-            />
+            {
+                isShowModal ? <ImageView
+                    images={[{uri: `${IMAGE_BASE_URL}?id=${itemData.signPhoto}`, headers: headers}]}
+                    imageIndex={0}
+                    visible={isShowModal}
+                    onRequestClose={() => setIsShowModal(false)}
+                /> : null
+            }
+            
             {/* <AppBottomView/> */}
         </View>
     )

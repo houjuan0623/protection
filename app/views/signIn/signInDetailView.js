@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import {
     DeviceEventEmitter,
-    Image, Platform,
+    Image, PermissionsAndroid, Platform,
     ScrollView,
     StyleSheet,
     Text,
@@ -95,13 +95,43 @@ const SignInDetailView = () => {
         
     }
 
+    const onTakePhoto = async () => {
+        if (Platform.OS === 'android') {
+            // 申请相机权限
+            try {
+                const granted = await PermissionsAndroid.request(
+                  PermissionsAndroid.PERMISSIONS.CAMERA,
+                  {
+                    title: "申请相机权限",
+                    message:
+                      "App想要访问您的相机以便于可以进行会议签到拍照上传",
+                    // buttonNeutral: "稍后询问我",
+                    buttonNegative: "取消",
+                    buttonPositive: "运行"
+                  }
+                );
+                if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+                  console.log("You can use the camera");
+                  onCameraPhoto();
+                } else {
+                  console.log("Camera permission denied");
+                }
+              } catch (err) {
+                console.warn(err);
+              }
+        } else {
+            onCameraPhoto();
+        }
+    }
+
     const onCameraPhoto = () => {
         
         // ImagePicker.openCamera({
         //     mediaType: 'photo',
         // }).then(image => {
         launchCamera({
-
+            mediaType: 'photo',
+            saveToPhotos: false,
         }).then(res => {
             let assets = res.assets || []
             let image = assets[0]
@@ -239,7 +269,7 @@ const SignInDetailView = () => {
 
                             </View>
                         </TouchableWithoutFeedback>
-                        <TouchableWithoutFeedback onPress={onCameraPhoto}>
+                        <TouchableWithoutFeedback onPress={onTakePhoto}>
                             <View style={{backgroundColor: '#007AFF', justifyContent: 'center', alignItems: 'center',
                                 borderBottomLeftRadius: 8, borderBottomRightRadius: 8, paddingVertical: 10,
                             }}>

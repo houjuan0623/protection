@@ -58,6 +58,7 @@ export const ApiPath = {
     queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
     // 签到详情
     queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
+
     // 获取证书编号和等级
     getCertificateInfo: baseUrl + '/gonganlfy/sys/jigouPerson/getCertificateInfo',
 

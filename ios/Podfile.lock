@@ -327,7 +327,7 @@ PODS:
     - React-Core
   - react-native-background-timer (2.4.1):
     - React-Core
-  - react-native-image-marker (1.1.0):
+  - react-native-image-marker (1.1.7):
     - React-Core
   - react-native-image-picker (7.0.0):
     - React-Core
@@ -675,7 +675,7 @@ SPEC CHECKSUMS:
   react-native-amap-geolocation: 5e707b9006ddc3e4e847b36c4525664e91833b3d
   react-native-amap3d: a503ccb0023dc4180581fe940f6540b9cdd1d938
   react-native-background-timer: 17ea5e06803401a379ebf1f20505b793ac44d0fe
-  react-native-image-marker: d788263498818473e6f5e527118e7602f7cea10f
+  react-native-image-marker: 1767bc6026f2c1b564585dd26d4645922ae65a25
   react-native-image-picker: ddbbe4d226d9c82a82360f5de66bf71a657a42e6
   react-native-pager-view: 0ccb8bf60e2ebd38b1f3669fa3650ecce81db2df
   react-native-safe-area-context: 9697629f7b2cda43cf52169bb7e0767d330648c2

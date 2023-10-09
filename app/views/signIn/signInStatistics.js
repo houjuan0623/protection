@@ -5,6 +5,7 @@ import { ApiPath, GetAxios } from "../../api/api";
 import { Images } from "../../constants/Images";
 import { MapView, Marker } from 'react-native-amap3d';
 import AppBottomView from "../../components/appBottomView";
+import Toast from "../../components/toast/Toast";
 
 const SignInStatistics = (props) => {
 
@@ -22,12 +23,18 @@ const SignInStatistics = (props) => {
     }, [])
 
     const fetchData = async() => {
-        let res = await GetAxios(ApiPath.queryClockStatistics, {projectId: itemData.projectId})
-        if (res.code === 200) {
-            let data = res.data || {}
-            let arr = data.appCheckList || []
-            setData(arr)
-            steSignInNum(data.num || 0)
+        Toast.showOnlyLoading()
+        try {
+            let res = await GetAxios(ApiPath.queryClockStatistics, {projectId: itemData.projectId})
+            Toast.hide()
+            if (res.code === 200) {
+                let data = res.data || {}
+                let arr = data.appCheckList || []
+                setData(arr)
+                steSignInNum(data.num || 0)
+            }
+        } catch (error) {
+            Toast.hide()
         }
     }
 
