@@ -69,6 +69,11 @@ export const ApiPath = {
     // 问题反馈详情
     problemDetail: baseUrl + '/gonganlfy/sys/problemFeedback/problemDetail',
 
+    // 公告列表
+    noticeList: baseUrl + '/gonganlfy/sys/notice/list',
+    // 公告详情
+    noticeDetail: baseUrl + '/gonganlfy/sys/notice/details',
+
     //  // 项目列表 gonganzyl  内网
     //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
     //  // 签到
@@ -169,6 +174,10 @@ function PostAxios(url, data, isJson = true) {
     });
 }
 
+function PostFormAxios(url, formData) {
+    return axios.postForm(url, formData)
+}
+
 function GetAxios(url, data) {
     return axios({
         method: 'GET',
@@ -223,6 +232,7 @@ function UploadFile(data) {
 export {
     PostAxios,
     GetAxios,
-    UploadFile
+    UploadFile,
+    PostFormAxios
 };
 

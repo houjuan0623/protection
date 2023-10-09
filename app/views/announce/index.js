@@ -2,6 +2,7 @@ import { useNavigation } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import { View, TouchableOpacity, Text, FlatList } from "react-native";
 import { TouchableWithoutFeedback } from "react-native-gesture-handler";
+import { ApiPath, GetAxios, PostAxios, PostFormAxios } from "../../api/api";
 
 
 const AnnounceView = () => {
@@ -28,7 +29,16 @@ const AnnounceView = () => {
   }, [])
 
   const loadData = async() => {
+    const formData = new FormData();
+    let query = {
+      pageNum: 1,
+      pageSize: 20,
+      queryData: [],
+      orderby: []
+    };
+    formData.append('query', JSON.stringify(query));
 
+    const res = await PostFormAxios(ApiPath.noticeList, formData)
   }
 
   const renderItem = ({item}) => {

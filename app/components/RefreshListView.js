@@ -6,6 +6,7 @@
 //  Github:
 //  https://github.com/huanxsd/react-native-refresh-list-view
 
+
 import React, {PureComponent} from 'react'
 import {View, Text, StyleSheet, FlatList, ActivityIndicator, TouchableOpacity, ViewPropTypes} from 'react-native'
 
@@ -19,30 +20,30 @@ export const RefreshState = {
 }
 
 const DEBUG = __DEV__
-const log = (text: string) => {DEBUG && console.log(text)}
+const log = (text) => {DEBUG && console.log(text)}
 
-type Props = {
-  refreshState: number,
-  onHeaderRefresh?: Function,
-  onFooterRefresh?: Function,
-  data: Array<any>,
+// type Props = {
+//   refreshState: number,
+//   onHeaderRefresh?: Function,
+//   onFooterRefresh?: Function,
+//   data: Array<any>,
 
-  listRef?: any,
+//   listRef?: any,
 
-  footerRefreshingText?: string,
-  footerFailureText?: string,
-  footerNoMoreDataText?: string,
-  footerEmptyDataText?: string,
+//   footerRefreshingText?: string,
+//   footerFailureText?: string,
+//   footerNoMoreDataText?: string,
+//   footerEmptyDataText?: string,
 
-  footerRefreshingComponent?: any,
-  footerFailureComponent?: any,
-  footerNoMoreDataComponent?: any,
-  footerEmptyDataComponent?: any,
+//   footerRefreshingComponent?: any,
+//   footerFailureComponent?: any,
+//   footerNoMoreDataComponent?: any,
+//   footerEmptyDataComponent?: any,
 
-  renderItem: Function,
-}
+//   renderItem: Function,
+// }
 
-class RefreshListView extends PureComponent<Props> {
+class RefreshListView extends PureComponent {
 
   static defaultProps = {
     footerRefreshingText: '数据加载中…',
@@ -60,7 +61,7 @@ class RefreshListView extends PureComponent<Props> {
     }
   }
 
-  onEndReached = (info: {distanceFromEnd: number}) => {
+  onEndReached = (info) => {
     log('[RefreshListView]  onEndReached   ' + info.distanceFromEnd)
 
     if (this.shouldStartFooterRefreshing()) {
