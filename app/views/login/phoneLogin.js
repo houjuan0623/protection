@@ -122,6 +122,7 @@ const PhoneLogin = () => {
             } else {
                 const msg = res.msg
                 if (msg === '用户不存在!') {
+                    setSpinner(false)
                     navigation.navigate('GP_loginError')
                 } else if (msg === '请使用人脸认证登陆!') {
                     setIsRegister(false)

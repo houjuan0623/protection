@@ -38,4 +38,7 @@ export const Images = {
     empty_nodata: require('../static/images/empty_nodata.png'),
     watermark_local: require('../static/images/watermark_local.png'),
     watermark_company: require('../static/images/watermark_company.png'),
+
+    attachment: require('../static/images/attachment.png'),
+    close_black: require('../static/images/close_black.png'),
 }

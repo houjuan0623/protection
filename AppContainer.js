@@ -22,6 +22,7 @@ import SignInStatistics from './app/views/signIn/signInStatistics';
 import SignInStatisticsDetail from './app/views/signIn/signInStatisticsDetail';
 import AnnounceView from './app/views/announce';
 import { navigationRef } from './RootNavigation';
+import AnnounceDetailView from './app/views/announce/AnnounceDetailView';
 
 
 const Stack = createStackNavigator();
@@ -148,7 +149,8 @@ const AppContainer = () => {
                 <Stack.Screen name={'GP_feedbackListView'} component={FeedbackListView}/>
                 <Stack.Screen name={'GP_feedbackDetailView'} component={FeedbackDetailView}/>
                 {/* <Stack.Screen name={'GP_feedbackAddView'} component={FeedbackAddView}/> */}
-
+                <Stack.Screen name={'GP_announceDetailView'} component={AnnounceDetailView}/>
+                
             </Stack.Navigator>
         </NavigationContainer>
     );

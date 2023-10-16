@@ -12,7 +12,7 @@ export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded
 
 // const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
 const baseUrl = 'https://gadc.kingduns.com:40001' // 外网
-// const baseUrl = 'http://172.18.20.185:20001' // 内网测试ip
+// const baseUrl = 'http://172.18.20.101:20001' // 内网测试ip
 
 export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
 // export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002'; // 内网测试ip
@@ -118,6 +118,7 @@ axios.interceptors.request.use(
         return config;
     },
     function(error) {
+        console.log(baseUrl)
         console.log("axios 请求出错")
         console.log(error)
         return Promise.reject(error); // 请求出错
@@ -158,6 +159,7 @@ axios.interceptors.response.use(
         // }
     },
     function(error) {
+        console.log(baseUrl)
         console.log("axios 响应出错")
         console.log(error)
         // console.log(axios)

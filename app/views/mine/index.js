@@ -102,8 +102,8 @@ const MineView = () => {
                 {renderRow('部门', meInfo.orgName || '')}
                 {/* {renderRow('岗位', meInfo.jobName || '')} */}
                 {/* {renderRow('测评师等级', '')} */}
-                {renderRow('证书等级', certificateInfo.id || '')}
-                {renderRow('证书编号', certificateInfo.name || '')}
+                {renderRow('证书等级', certificateInfo.name || '')}
+                {renderRow('证书编号', certificateInfo.id || '')}
                 {renderRow('手机号码', meInfo.mobile || '')}
             </View>
         );
