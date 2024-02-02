@@ -7,9 +7,9 @@ import {
     TouchableWithoutFeedback,
     AppState,
     Image,
-    Platform, PermissionsAndroid, ScrollView,
+    Platform, PermissionsAndroid, ScrollView, Alert
 } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
 import { Images } from '../../constants/Images';
 import moment from 'moment';
 import BackgroundTimer from 'react-native-background-timer';
@@ -29,8 +29,12 @@ import { faceVerifyWithCertifyId, getMetaInfo } from '../../../AliyunTools';
 import Toast from '../../components/toast/Toast';
 import { ApiPath, PostAxios } from '../../api/api';
 import AppBottomView from '../../components/appBottomView';
+import Geolocation from '@react-native-community/geolocation';
+import { isNumber } from "lodash";
+import WebView from "react-native-webview";
 
 
+let watchId;
 const SignInView = (props) => {
 
     const navigation = useNavigation();
@@ -164,6 +168,129 @@ const SignInView = (props) => {
         // };
     }, []);
 
+    // const webViewRef = useRef(null)
+
+    // const lonRef = useRef(0)
+    // const latRef = useRef(0)
+
+    // // useEffect(() => {
+    // //     getAuthToken()
+    // //     loadData()
+    // // }, [])  
+
+    // const getDeviceLocation = () => {
+    //     try {
+    //       watchId = Geolocation.watchPosition(
+    //         async (position) => {
+    //             console.log('watchPosition', JSON.stringify(position));
+    //             const {longitude, latitude} = position.coords
+    //             if (longitude == lonRef.current && latitude == latRef.current) {
+    //                 return
+    //             }
+    //             lonRef.current = longitude
+    //             latRef.current = latitude
+                
+    //             setMyLocation({latitude: latitude, longitude: longitude})
+
+    //             let locationData = JSON.stringify({"lon": longitude, "lat": latitude})
+    //             // webViewRef.current?.injectJavaScript(`changeImage("${locationData}")`)
+    //             webViewRef.current?.injectJavaScript(`
+    //                 function toChangeLocation(){
+    //                     window.currentLocation = '${locationData}';
+
+    //                     // 手动触发位置变化事件，通知监听器
+    //                     const event = new Event('currentLocationChanged');
+    //                     event.detail = window.currentLocation; // 通过事件的 detail 属性传递新的位置信息
+    //                     window.dispatchEvent(event);
+    //                 }
+    //                 setInterval(()=>{
+    //                     toChangeLocation()
+    //                 },500)
+    //             `); 
+
+    //             // 获取你地理编码位置
+    //             // let response = await fetch(`http://172.16.17.234:3000/tianMap?lon=${longitude}&lat=${latitude}&tk=d122a5b598cccf132746823028d61a1b`);
+    //             // let res = response.json()
+    //             // console.log(res)
+    //         },
+    //         (error) => console.log(error),
+    //         {
+    //             enableHighAccuracy: true,
+    //             timeout: 20000,
+    //             maximumAge: 1000,
+    //             accuracy: {
+    //                 android: 'high',
+    //                 ios: 'best',
+    //             },
+    //             // distanceFilter: 50, // 默认100m
+    //             interval: 1000, // 安卓
+    //         }
+    //       );
+    //       console.log('开始定位', watchId)
+    //     } catch (error) {
+    //         console.log(error)
+    //     }
+    // };
+    
+    //  // 请求位置权限
+    // const requestLocationPermission = async () => {
+    //     if (Platform.OS === 'ios') return;
+    //     try {
+    //         const granted = await PermissionsAndroid.request(
+    //             PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+    //             {
+    //             title: '位置权限',
+    //             message: 'App想要访问您的位置以便于可以定位打卡位置',
+    //             buttonPositive: 'OK',
+    //             },
+    //         );
+    //         if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+    //             console.log('Location permission granted');
+    //             // 用户已授予位置权限，开始获取地理位置
+    //             // getDeviceLocation();
+    //             // startLocationWatch(); // 调用开始位置监视函数
+    //         } else {
+    //             console.log('Location permission denied');
+    //             // 处理权限被拒绝的情况
+    //             Alert.alert(
+    //             '位置权限已被拒绝',
+    //             '请启用定位服务以使用打卡功能。',
+    //             );
+    //         }
+    //     } catch (err) {
+    //         console.warn(err);
+    //     }
+    // };
+    //  // 在屏幕聚焦时执行
+    // useFocusEffect(
+    //     React.useCallback(() => {
+
+    //         Geolocation.setRNConfiguration({
+    //             skipPermissionRequests: false,
+    //             authorizationLevel: 'whenInUse',
+    //             locationProvider: 'auto',
+    //             enableBackgroundLocationUpdates: false 
+    //         })
+
+    //         isNumber(watchId) && Geolocation.clearWatch(watchId);
+    //         watchId = undefined;
+    //         requestLocationPermission();
+    //         getDeviceLocation();
+      
+    //         return () => {
+    //           clearLocationWatch();
+    //         };
+    //     }, []),
+    // )
+
+    //  // 清除位置监视
+    // const clearLocationWatch = () => {
+    //     console.log('清除定位', watchId)
+    //     isNumber(watchId) && Geolocation.clearWatch(watchId);
+    //     watchId = undefined;
+    // };
+
+
     const onSignIn = async () => {
         if (!myLocation.longitude || !myLocation.latitude) {
             Toast.show('未获取到位置信息，请确保手机已经授权访问位置信息');
@@ -271,9 +398,34 @@ const SignInView = (props) => {
     };
 
     const renderMapView = () => {
+        
         if (!myLocation.latitude) {
             return null;
         }
+
+        // const prefixPath = Platform.OS === 'ios' ? 'Static.bundle' : 'file:///android_asset'
+        
+        // return (
+        //     <View style={{paddingHorizontal: 10, marginTop: 10, height: 200}}>
+        //         <WebView
+        //             ref={webViewRef}
+        //             source={{uri: `${prefixPath}/amp.html`}}
+        //             originWhitelist={['*']}
+        //             style={{flex: 1}}
+        //             javaScriptEnabled={true}
+        //             // injectedJavaScript={`changeImage("");true`}
+        //             scalesPageToFit={true}
+        //             mixedContentMode="always"
+        //             useWebKit={true}
+        //             startInLoadingState={true}
+        //             onMessage={e => console.log(e)}
+        //             scrollEnabled={false}
+                    
+        //         /> 
+        //     </View>
+        // )
+
+        
         return (
             <View style={{paddingHorizontal: 10, marginTop: 10, height: 200}}>
                 <MapView

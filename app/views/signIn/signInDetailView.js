@@ -24,6 +24,8 @@ import { ApiPath, PostAxios, UploadFile } from "../../api/api";
 import Toast from '../../components/toast/Toast';
 import AppBottomView from '../../components/appBottomView';
 import {launchCamera} from 'react-native-image-picker';
+import BackgroundFetch from "react-native-background-fetch";
+import { getCurrentBackTaskId, getCurrentBackTaskTime, setCurrentBackTaskTime } from '../../storage';
 
 const SignInDetailView = () => {
 
@@ -81,6 +83,7 @@ const SignInDetailView = () => {
             const res = await PostAxios(ApiPath.projectSave, paramsData);
             Toast.hide()
             if (res.code === 200) {
+                initBackgroundFetch();
                 Toast.show('签到成功')
                 DeviceEventEmitter.emit('refreshProjectList')
                 setTimeout(() => {
@@ -93,6 +96,52 @@ const SignInDetailView = () => {
             Toast.show('服务器异常')
         }
         
+    }
+
+    const initBackgroundFetch = async () => {
+        // let taskId = await getCurrentBackTaskId()
+        // if (taskId) {
+        //     BackgroundFetch.stop(taskId);
+        // }
+        BackgroundFetch.stop();
+         // BackgroundFetch event handler.
+        const onEvent = async (taskId) => {
+            console.log('[BackgroundFetch] task: ', taskId);
+            // Do your background work...
+            // 存储时间
+            let timeStr = await getCurrentBackTaskTime();
+            if (!timeStr) {
+                timeStr = '0'
+            }
+            let time = parseInt(timeStr)
+            time+=15
+            if (time >= 15 * 4 * 2) {
+                // 获取定位 上传
+                timeStr = '0';
+            } 
+            await setCurrentBackTaskTime(timeStr);
+            
+            // IMPORTANT:  You must signal to the OS that your task is complete.
+            BackgroundFetch.finish(taskId);
+        }
+
+        // Timeout callback is executed when your Task has exceeded its allowed running-time.
+        // You must stop what you're doing immediately BackgroundFetch.finish(taskId)
+        const onTimeout = async (taskId) => {
+            console.warn('[BackgroundFetch] TIMEOUT task: ', taskId);
+            BackgroundFetch.finish(taskId);
+        }
+
+        // Initialize BackgroundFetch only once when component mounts.
+        let status = await BackgroundFetch.configure({
+            minimumFetchInterval: 15, 
+            enableHeadless: true,
+            stopOnTerminate: false,
+
+        }, onEvent, onTimeout);
+
+        console.log('[BackgroundFetch] configure status: ', status);
+
     }
 
     const onTakePhoto = async () => {

@@ -8,6 +8,9 @@
 
 #import <AliyunFaceAuthFacade/AliyunFaceAuthFacade.h>
 
+// IMPORTANT:  Paste import ABOVE the DEBUG macro
+#import <TSBackgroundFetch/TSBackgroundFetch.h>
+
 #if RCT_NEW_ARCH_ENABLED
 #import <React/CoreModulesPlugins.h>
 #import <React/RCTCxxBridgeDelegate.h>
@@ -33,6 +36,9 @@
 {
   
   [AliyunFaceAuthFacade initSDK];// 初始化SDK。
+  
+  // [REQUIRED] Register BackgroundFetch
+  [[TSBackgroundFetch sharedInstance] didFinishLaunching];
   
   RCTAppSetupPrepareApp(application);
 
