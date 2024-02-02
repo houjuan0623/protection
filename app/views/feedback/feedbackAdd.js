@@ -91,7 +91,7 @@ const FeedbackAddView = () => {
         console.log(res)
         let assets = res.assets || []
         let pathArr = [];
-        assets.forEach(e => pathArr.push(e.uri));
+        assets.forEach(e => pathArr.push({uri: e.uri, type: e.type, name: e.fileName}));
 
         let newArr = images;
         newArr = newArr.concat(pathArr);
@@ -149,7 +149,7 @@ const FeedbackAddView = () => {
                     for (let index = 1; index < images.length; index++) {
                         const element = images[index];
                         try {
-                            const res = await UploadFile({uri: element});
+                            const res = await UploadFile(element);
                             // Toast.hide()
                             if (res.code === 200) {
                                 const fileId = res.msg
@@ -226,7 +226,7 @@ const FeedbackAddView = () => {
                         </Text>
                         <View style={styles.imageContainer}>
                             {
-                                images.map((uri, i) => {
+                                images.map((image, i) => {
                                     if (i === 0) {
                                         return (
                                             <TouchableWithoutFeedback onPress={onAddImage} key={i}>
@@ -243,7 +243,7 @@ const FeedbackAddView = () => {
                                     return (
                                         <TouchableWithoutFeedback key={i} onPress={() => onShowModal(i)}>
                                             <View>
-                                                <Image style={styles.image} source={{uri: uri}}/>
+                                                <Image style={styles.image} source={{uri: image.uri}}/>
                                                 <TouchableOpacity style={styles.closeContainer}
                                                                   hitSlop={{top: 10, left: 10, right: 10, bottom: 10}}
                                                                   onPress={() => onDeleteImage(i)}

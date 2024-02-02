@@ -48,7 +48,7 @@ const SignInDetailView = () => {
         try {
             // const formData = new FormData()
             // formData.append('file', {uri: fileUrl});
-            const res = await UploadFile({uri: fileUrl});
+            const res = await UploadFile({uri: fileUrl, type: imageSource.type, name: imageSource.name});
             Toast.hide()
             if (res.code === 200) {
                 const fileId = res.msg
@@ -179,7 +179,7 @@ const SignInDetailView = () => {
             ImageMarker.markText(options).then((res) => {
                 console.log(res);
                 const fileUrl =  Platform.OS === 'android' ? `file://${res}` : res
-                setImageSource({uri: fileUrl});
+                setImageSource({uri: fileUrl, type: image.type, name: image.fileName});
             
             }).catch((err) => {
                 console.log(err);

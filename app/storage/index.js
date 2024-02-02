@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { IS_LOGIN_KEY, LOGIN_PHONE_KEY, LOGIN_TOKEN_KEY, USER_INFO_KEY } from '../../config';
+import { CURRENT_BACK_TASK_ID, CURRENT_BACK_TASK_TIME, IS_LOGIN_KEY, LOGIN_PHONE_KEY, LOGIN_TOKEN_KEY, USER_INFO_KEY } from '../../config';
 
 const getToken = async () => {
     return await AsyncStorage.getItem(LOGIN_TOKEN_KEY);
@@ -45,6 +45,25 @@ const setIsLogin = async (isLogin) => {
     await AsyncStorage.setItem(IS_LOGIN_KEY, saveIsLogin);
 };
 
+const getCurrentBackTaskId = async () => {
+    const str = await AsyncStorage.getItem(CURRENT_BACK_TASK_ID);
+    return str
+}
+
+const setCurrentBackTaskId = async (value) => {
+    await AsyncStorage.setItem(CURRENT_BACK_TASK_ID, value);
+}
+
+const getCurrentBackTaskTime = async () => {
+    const str = await AsyncStorage.getItem(CURRENT_BACK_TASK_TIME);
+    return str
+}
+
+const setCurrentBackTaskTime = async (value) => {
+    await AsyncStorage.setItem(CURRENT_BACK_TASK_TIME, value);
+}
+
+
 export {
     getToken,
     setToken,
@@ -55,6 +74,10 @@ export {
     mergeUserInfo,
     getIsLogin,
     setIsLogin,
+    getCurrentBackTaskId,
+    setCurrentBackTaskId,
+    getCurrentBackTaskTime,
+    setCurrentBackTaskTime,
 };
 
 /**

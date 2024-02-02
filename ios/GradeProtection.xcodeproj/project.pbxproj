@@ -61,6 +61,8 @@
 		6950F1B52ABE93A300260B64 /* DTFNFCIdentityManager.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1A92ABE93A200260B64 /* DTFNFCIdentityManager.framework */; };
 		6950F1B62ABE93A300260B64 /* BioAuthEngine.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1AA2ABE93A300260B64 /* BioAuthEngine.framework */; };
 		6950F1B72ABE93A300260B64 /* MultiFactorFacade.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6950F1AB2ABE93A300260B64 /* MultiFactorFacade.framework */; };
+		695886B02AF394450066AD75 /* Static.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 695886AF2AF394450066AD75 /* Static.bundle */; };
+		69FF66912B46492200F8898A /* RNBackgroundFetch+AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 69FF66902B46492100F8898A /* RNBackgroundFetch+AppDelegate.m */; };
 		7699B88040F8A987B510C191 /* libPods-GradeProtection-GradeProtectionTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-GradeProtection-GradeProtectionTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
@@ -141,6 +143,8 @@
 		6950F1A92ABE93A200260B64 /* DTFNFCIdentityManager.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = DTFNFCIdentityManager.framework; sourceTree = "<group>"; };
 		6950F1AA2ABE93A300260B64 /* BioAuthEngine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = BioAuthEngine.framework; sourceTree = "<group>"; };
 		6950F1AB2ABE93A300260B64 /* MultiFactorFacade.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = MultiFactorFacade.framework; sourceTree = "<group>"; };
+		695886AF2AF394450066AD75 /* Static.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = Static.bundle; path = ../../Static.bundle; sourceTree = "<group>"; };
+		69FF66902B46492100F8898A /* RNBackgroundFetch+AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "RNBackgroundFetch+AppDelegate.m"; path = "../node_modules/react-native-background-fetch/ios/RNBackgroundFetch/RNBackgroundFetch+AppDelegate.m"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = GradeProtection/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-GradeProtection-GradeProtectionTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GradeProtection-GradeProtectionTests.release.xcconfig"; path = "Target Support Files/Pods-GradeProtection-GradeProtectionTests/Pods-GradeProtection-GradeProtectionTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -313,6 +317,7 @@
 		69033C572A8A16EF00E5A47B /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				695886AF2AF394450066AD75 /* Static.bundle */,
 				693C1F9B2A9351CE00A8A263 /* ATAuthSDK.bundle */,
 				69033C612A8A17A900E5A47B /* APBToygerFacade.bundle */,
 				69033C602A8A17A900E5A47B /* APBToygerFacadeSuitable.bundle */,
@@ -344,6 +349,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				69FF66902B46492100F8898A /* RNBackgroundFetch+AppDelegate.m */,
 				69033C572A8A16EF00E5A47B /* Resources */,
 				69033C402A8A14B000E5A47B /* Libs */,
 				69033C1F2A85E19500E5A47B /* RNManager */,
@@ -478,6 +484,7 @@
 				69033C592A8A175D00E5A47B /* MultiFactorFacade.bundle in Resources */,
 				69033C622A8A17A900E5A47B /* APBToygerFacadeSuitable.bundle in Resources */,
 				69033C5D2A8A177D00E5A47B /* OCRXMedia.bundle in Resources */,
+				695886B02AF394450066AD75 /* Static.bundle in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				69033C5B2A8A176E00E5A47B /* BioAuthEngine.bundle in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
@@ -681,6 +688,7 @@
 				69033CA62A8F480E00E5A47B /* RNAliOnepass.m in Sources */,
 				69033C222A85E1B900E5A47B /* RNAliyunFaceManager.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
+				69FF66912B46492200F8898A /* RNBackgroundFetch+AppDelegate.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

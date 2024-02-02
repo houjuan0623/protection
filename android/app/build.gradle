@@ -280,6 +280,12 @@ android {
             dirs 'libs', '../../node_modules/react-native-ali-onepass/android/libs'
         }
     }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets', '../../Static.bundle']
+        }
+    }
 }
 
 dependencies {

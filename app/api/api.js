@@ -11,7 +11,7 @@ export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded
 
 
 // const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
-const baseUrl = 'https://gadc.kingduns.com:40001' // 外网
+const baseUrl = 'https://gadc.kingduns.com:40002' // 外网  164
 // const baseUrl = 'http://172.18.20.101:20001' // 内网测试ip
 
 export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
@@ -196,7 +196,7 @@ function GetAxios(url, data) {
 function UploadFile(data) {
    
     let formData = new FormData();
-    let file = {uri: data.uri, type: 'image/jpeg', name: 'image.jpg'};
+    let file = {uri: data.uri, type: data.type || 'image/jpeg', name: data.name || 'image.jpg'};
     formData.append('file', file);
     return axios({
         method: 'POST',

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <div id="api-response"></div> -->
+    <!-- <button onclick="changeImage()">更改图片</button> -->
+    <img id="myImage" src='' alt="">
+    <script type="text/javascript">
+
+        window.addEventListener('currentLocationChanged', (event) => {
+            let newLocation = event.detail; // 获取新的位置信息
+            changeImage(newLocation); // 调用更新地图位置的函数
+            // if(firstLocate){
+            //     firstLocate=false
+            //     locateToCurrent()
+            // } 
+        });
+
+        function changeImage(data) {
+            // console.log(JSON.parse(data), '接口参数')
+            // alert(JSON.parse(data))
+            var dict = JSON.parse(data)
+            let lon = dict.lon
+            let lat = dict.lat
+            // var xhr = new XMLHttpRequest();
+            // var url = `http://api.tianditu.gov.cn/geocoder?postStr={'lon':${lon},'lat':${lat},'ver':1}&type=geocode&tk=75653c99d5378b3777ae36fe974cb0e3`
+            // // 定义请求完成后的回调函数
+            // xhr.onload = function (response) {
+            //     // alert(xhr.responseText)
+            //     if (xhr.status === 200) {
+            //         // 将API响应显示在页面上
+            //         document.getElementById('api-response').innerText = xhr.responseText;
+            //         // console.log(JSON.parse(xhr.responseText), '响应')
+            //         alert(xhr.responseText)
+            //         window.ReactNativeWebView.postMessage(xhr.responseText)
+            //     }
+                
+            // };
+            // 发送GET请求到API
+            // xhr.open('GET', url, true);
+            // xhr.send();
+            var img = document.getElementById("myImage");
+            img.srcLeft = 'https://api.tianditu.gov.cn/staticimage?center='
+            img.srcLeftCenter = `${lon},${lat}`
+            img.srcRight = '&width=400&height=200&zoom=16&layers=vec_c,cva_c&markers='
+            img.srcRightCenter = `${lon},${lat}`
+            img.srcEnd = '&tk=75653c99d5378b3777ae36fe974cb0e3'
+            img.src = img.srcLeft + img.srcLeftCenter + img.srcRight + img.srcRightCenter + img.srcEnd
+            console.log(img.src)
+        }
+    </script>
+</body>
+
+
+</html>

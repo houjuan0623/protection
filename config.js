@@ -11,9 +11,14 @@ export const ALIYUN_ONEPASS_KEY = { // ios key更改了 需要修改
     androidDebug: 'B92ngqlC+IDElTbnHSiLyfmPifKJ/d2/TmiS5OJKpy8ryLTwVZhMSrZYNAGhfESo8MpcRtcsmOCdjAjo9d+hXwa0caYl9wv0E3GN0ZwtddOxbSlnFaa3tst36bk2xyNSPhStBvWOKUwxatGcikXSor9oSTxg3Sf6OFi7zuzLTCjrnUFFW1J2/Yx1yN983cL4fKXnLIgRc0syqj9AGYF3YnsQE1WQouOGOcgEEtwMLKCwcJv4pALzzXZsa7JM2TXfYVDdOsg/582mS28FEP6RXuGpkSvv406bJWg6LfX2ANZhj2TeCIF4lA=='
 }
 
+// export const MapboxAccessToken = 'sk.eyJ1IjoibHVjNjY4OCIsImEiOiJjbG9jbm83bncxYXRsMmtubjZkMmI4bzl3In0.qMgQHS0HmnbBnkEujulBbw';
+
 export const RESET_ROOT_KEY = 'resetRoot';
 
 export const LOGIN_PHONE_KEY = 'loginPhone';
 export const LOGIN_TOKEN_KEY = 'loginToken';
 export const USER_INFO_KEY = 'userInfo';
 export const IS_LOGIN_KEY = 'isLogin';
+
+export const CURRENT_BACK_TASK_ID = 'currentBackTaskId';
+export const CURRENT_BACK_TASK_TIME = 'currentBackTaskTime';
