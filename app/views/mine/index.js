@@ -99,7 +99,7 @@ const MineView = () => {
                 </Text>
                 {renderRow('所在单位', mycompanyInfo.name || '' )}
                 {renderRow('姓名', meInfo.name || '')}
-                {renderRow('部门', meInfo.orgName || '')}
+                {/* {renderRow('部门', meInfo.orgName || '')} */}
                 {/* {renderRow('岗位', meInfo.jobName || '')} */}
                 {/* {renderRow('测评师等级', '')} */}
                 {renderRow('证书等级', certificateInfo.name || '')}
