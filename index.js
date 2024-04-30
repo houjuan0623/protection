@@ -32,9 +32,19 @@ let MyHeadlessTask = async (event) => {
     BackgroundFetch.finish(taskId);
     return;
   }
+  
   console.log('[BackgroundFetch HeadlessTask] start: ', taskId);
 
-    
+  // const {PostAxios} = require('./app/api/api');
+
+  // PostAxios('http://172.16.17.44:9528/test', {
+  //   'longitude': '0',
+  //   'latitude': '0',
+  //   'address': 'index.js中调用',
+  // })
+
+   // Persist a new Event into AsyncStorage.  It will appear in the view when app is next booted.
+  //  await Event.create(event.taskId, true);  // <-- true means "Headless"
 
   // Required:  Signal to native code that your task is complete.
   // If you don't do this, your app could be terminated and/or assigned

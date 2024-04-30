@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import {
     DeviceEventEmitter,
-    Image, PermissionsAndroid, Platform,
+    Image, Keyboard, PermissionsAndroid, Platform,
     ScrollView,
     StyleSheet,
     Text,
@@ -26,6 +26,8 @@ import AppBottomView from '../../components/appBottomView';
 import {launchCamera} from 'react-native-image-picker';
 import BackgroundFetch from "react-native-background-fetch";
 import { getCurrentBackTaskId, getCurrentBackTaskTime, setCurrentBackTaskTime } from '../../storage';
+import { AMAMP_KEY } from '../../../config';
+import * as AmapGeolocation from 'react-native-amap-geolocation';
 
 const SignInDetailView = () => {
 
@@ -43,6 +45,7 @@ const SignInDetailView = () => {
             title: '网络安全等级保护测评活动监督平台',
             headerTitleStyle: {fontSize: Platform.OS === 'android' ? 16 : 17},
         });
+        // initBackgroundFetch();
     }, [navigation]);
 
     const uploadImage = async (fileUrl) => {
@@ -83,7 +86,7 @@ const SignInDetailView = () => {
             const res = await PostAxios(ApiPath.projectSave, paramsData);
             Toast.hide()
             if (res.code === 200) {
-                initBackgroundFetch();
+                // initBackgroundFetch();
                 Toast.show('签到成功')
                 DeviceEventEmitter.emit('refreshProjectList')
                 setTimeout(() => {
@@ -115,10 +118,18 @@ const SignInDetailView = () => {
             }
             let time = parseInt(timeStr)
             time+=15
-            if (time >= 15 * 4 * 2) {
-                // 获取定位 上传
-                timeStr = '0';
-            } 
+            // if (time >= 15 * 4 * 2) { // 2个小时
+                // // 获取定位 上传
+                // // 测试
+                // PostAxios('http://172.16.17.44:9528/test', {
+                //     'longitude': '0',
+                //     'latitude': '0',
+                //     'address': '获取定位之前调用',
+                // })   
+                // getCurrentPosition()
+                
+                // timeStr = '0';
+            // } 
             await setCurrentBackTaskTime(timeStr);
             
             // IMPORTANT:  You must signal to the OS that your task is complete.
@@ -137,11 +148,44 @@ const SignInDetailView = () => {
             minimumFetchInterval: 15, 
             enableHeadless: true,
             stopOnTerminate: false,
+            startOnBoot: true,
 
         }, onEvent, onTimeout);
 
         console.log('[BackgroundFetch] configure status: ', status);
 
+    }
+
+    const getCurrentPosition = async () => {
+       
+        await AmapGeolocation.init({
+            android: AMAMP_KEY.ANDROID,
+            ios: AMAMP_KEY.IOS,
+        });
+
+        console.log('111111');
+        // android
+        AmapGeolocation.setNeedAddress(true);
+        AmapGeolocation.setMockEnable(false);
+        // ios
+        AmapGeolocation.setLocatingWithReGeocode(true);
+
+        // android，5 秒请求一次定位
+        AmapGeolocation.setInterval(30000);
+        // ios，设备移动超过 10 米才会更新位置信息
+        AmapGeolocation.setDistanceFilter(50);
+
+        AmapGeolocation.Geolocation.getCurrentPosition( async ({ coords, location }) => {
+            console.log('获取到当前定位');
+            console.log(coords);
+            console.log(location);
+            
+            PostAxios('http://172.16.17.44:9528/test', {
+                'longitude': location.longitude,
+                'latitude': location.latitude,
+                'address': location.address || '定位之后调用',
+            });   
+        });
     }
 
     const onTakePhoto = async () => {
@@ -175,16 +219,24 @@ const SignInDetailView = () => {
 
     const onCameraPhoto = () => {
         
-        // ImagePicker.openCamera({
-        //     mediaType: 'photo',
-        // }).then(image => {
-        launchCamera({
+        ImagePicker.openCamera({
             mediaType: 'photo',
-            saveToPhotos: false,
-        }).then(res => {
-            let assets = res.assets || []
-            let image = assets[0]
-            console.log(image);
+        }).then(image => {
+            let fileUri = image.path
+            let fileType = image.mime
+            let fileName = image.filename
+   
+        // launchCamera({
+        //     mediaType: 'photo',
+        //     saveToPhotos: false,
+         
+        // }).then(res => {
+        //     let assets = res.assets || []
+        //     let image = assets[0]
+        //     console.log(image);
+        //     let fileUri = image.uri
+        //     let fileType = image.type
+        //     let fileName = image.fileName
 
             const options = {
                 scale: 1,
@@ -193,7 +245,7 @@ const SignInDetailView = () => {
                 saveFormat: ImageFormat.jpg,
                 maxSize: 1000,
                 backgroundImage: {
-                    src: image.uri,
+                    src: fileUri,
                 },
                 watermarkTexts: [
                     {
@@ -228,7 +280,7 @@ const SignInDetailView = () => {
             ImageMarker.markText(options).then((res) => {
                 console.log(res);
                 const fileUrl =  Platform.OS === 'android' ? `file://${res}` : res
-                setImageSource({uri: fileUrl, type: image.type, name: image.fileName});
+                setImageSource({uri: fileUrl, type: fileType, name: fileName});
             
             }).catch((err) => {
                 console.log(err);
@@ -290,6 +342,8 @@ const SignInDetailView = () => {
                 placeholderTextColor={'#999'}
                 value={remarks}
                 onChangeText={text => setRemarks(text)}
+                onSubmitEditing={() => Keyboard.dismiss()}
+                returnKeyType="done" 
             />
         );
     };
