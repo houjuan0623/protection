@@ -150,7 +150,7 @@ const AnnounceDetailView = () => {
                 style={{flex: 1}}
                 javaScriptEnabled={true}
                 originWhitelist={['*']}
-                source={{ html: `<style>*{color:#333; font-size: ${Platform.OS === 'ios' ? '25px' : '18px'}; line-height: ${Platform.OS === 'ios' ? '29px' : '22px'} !important;}</style>${item.content || ''}` }}
+                source={{ html: `<style>*{color:#333; font-size: ${Platform.OS === 'ios' ? '32px' : '18px'}; line-height: ${Platform.OS === 'ios' ? '36px' : '22px'} !important;}</style>${item.content || ''}` }}
                 injectedJavaScript={INJECTEDJAVASCRIPT}
                 scalesPageToFit={false}
                 onMessage={onMessage}

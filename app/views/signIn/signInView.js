@@ -513,9 +513,9 @@ const SignInView = (props) => {
                         </ImageBackground>
                     </TouchableWithoutFeedback>
 
-                    {/* <Text style={{fontSize: 13, color: '#333', marginTop: 15}}>
-                        今日你还未签到
-                    </Text> */}
+                    <Text style={{fontSize: 13, color: '#FB3930', marginTop: 15}}>
+                        提示：请在项目测评地范围200米内进行打卡
+                    </Text> 
                 </View>
                 {/* <AppBottomView/> */}
             </ScrollView>

@@ -9,9 +9,9 @@ export const GET_CODE_SECRET_KEY = `sds@%23@%23sfdsf.';;333sjduns`
 export const APP_ID = 'duchajigou'
 export const HEADERS_FORM = {'Content-Type' : 'application/x-www-form-urlencoded'}
 
-
+const baseUrl = 'https://stga.kingduns.com:40002'
+// const baseUrl = 'https://gadc.kingduns.com:40002' // 外网  164
 // const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
-const baseUrl = 'https://gadc.kingduns.com:40002' // 外网  164
 // const baseUrl = 'http://172.18.20.101:20001' // 内网测试ip
 
 export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
@@ -46,46 +46,46 @@ export const ApiPath = {
 
     /** 内外网切换需修改地方start */
 
-    // 项目列表 gonganlfy  外网
-    queryPersonProjectList: baseUrl + '/gonganlfy/sys/appCheck/queryPersonProjectList',
+    // 项目列表 gongan  外网
+    queryPersonProjectList: baseUrl + '/gongan/sys/appCheck/queryPersonProjectList',
     // 签到
-    projectSave: baseUrl + '/gonganlfy/sys/appCheck/save',
+    projectSave: baseUrl + '/gongan/sys/appCheck/save',
     // 首页统计
-    homePageStatistics: baseUrl + '/gonganlfy/sys/appCheck/homePageStatistics',
+    homePageStatistics: baseUrl + '/gongan/sys/appCheck/homePageStatistics',
     // 首页风险统计
-    riskStatistics: baseUrl + '/gonganlfy/sys/appCheck/riskStatistics',
+    riskStatistics: baseUrl + '/gongan/sys/appCheck/riskStatistics',
     // 签到统计
-    queryClockStatistics: baseUrl + '/gonganlfy/sys/appCheck/queryClockStatistics',
+    queryClockStatistics: baseUrl + '/gongan/sys/appCheck/queryClockStatistics',
     // 签到详情
-    queryClockDetail: baseUrl + '/gonganlfy/sys/appCheck/queryClockDetail',
+    queryClockDetail: baseUrl + '/gongan/sys/appCheck/queryClockDetail',
 
     // 获取证书编号和等级
-    getCertificateInfo: baseUrl + '/gonganlfy/sys/jigouPerson/getCertificateInfo',
+    getCertificateInfo: baseUrl + '/gongan/sys/jigouPerson/getCertificateInfo',
 
     // 新增问题反馈
-    saveProblemFeedback: baseUrl + '/gonganlfy/sys/problemFeedback/save',
+    saveProblemFeedback: baseUrl + '/gongan/sys/problemFeedback/save',
     // 问题反馈记录
-    appProblemListList: baseUrl + '/gonganlfy/sys/problemFeedback/appProblemList',
+    appProblemListList: baseUrl + '/gongan/sys/problemFeedback/appProblemList',
     // 问题反馈详情
-    problemDetail: baseUrl + '/gonganlfy/sys/problemFeedback/problemDetail',
+    problemDetail: baseUrl + '/gongan/sys/problemFeedback/problemDetail',
 
     // 公告列表
-    noticeList: baseUrl + '/gonganlfy/sys/notice/list',
+    noticeList: baseUrl + '/gongan/sys/notice/list',
     // 公告详情
-    noticeDetail: baseUrl + '/gonganlfy/sys/notice/details',
+    noticeDetail: baseUrl + '/gongan/sys/notice/details',
 
-    //  // 项目列表 gonganzyl  内网
-    //  queryPersonProjectList: baseUrl + '/gonganzyl/sys/appCheck/queryPersonProjectList',
+    //  // 项目列表 gongan  内网
+    //  queryPersonProjectList: baseUrl + '/gongan/sys/appCheck/queryPersonProjectList',
     //  // 签到
-    //  projectSave: baseUrl + '/gonganzyl/sys/appCheck/save',
+    //  projectSave: baseUrl + '/gongan/sys/appCheck/save',
     //  // 首页统计
-    //  homePageStatistics: baseUrl + '/gonganzyl/sys/appCheck/homePageStatistics',
+    //  homePageStatistics: baseUrl + '/gongan/sys/appCheck/homePageStatistics',
     //  // 首页风险统计
-    //  riskStatistics: baseUrl + '/gonganzyl/sys/appCheck/riskStatistics',
+    //  riskStatistics: baseUrl + '/gongan/sys/appCheck/riskStatistics',
     //  // 签到统计
-    //  queryClockStatistics: baseUrl + '/gonganzyl/sys/appCheck/queryClockStatistics',
+    //  queryClockStatistics: baseUrl + '/gongan/sys/appCheck/queryClockStatistics',
     //  // 签到详情
-    //  queryClockDetail: baseUrl + '/gonganzyl/sys/appCheck/queryClockDetail',
+    //  queryClockDetail: baseUrl + '/gongan/sys/appCheck/queryClockDetail',
  
     /** 内外网切换需修改地方end */
 
