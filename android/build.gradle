@@ -4,10 +4,10 @@ import org.apache.tools.ant.taskdefs.condition.Os
 
 buildscript {
     ext {
-        buildToolsVersion = "31.0.0"
+        buildToolsVersion = "34.0.0"
         minSdkVersion = 23
-        compileSdkVersion = 31
-        targetSdkVersion = 31
+        compileSdkVersion = 34
+        targetSdkVersion = 34
 
         if (System.properties['os.arch'] == "aarch64") {
             // For M1 Users we need to use the NDK 24 which added support for aarch64
@@ -17,8 +17,8 @@ buildscript {
             ndkVersion = "21.4.7075529"
         }
          glideVersion = "4.11.0"
-         kotlin_version = "1.7.0"
-         kotlinVersion = '1.7.0'
+         kotlin_version = "1.8.0"
+         kotlinVersion = '1.8.0'
          supportLibVersion = "28.0.0"
     }
     repositories {
@@ -26,7 +26,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:7.0.4")
+        classpath("com.android.tools.build:gradle:7.4.2")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("de.undercouch:gradle-download-task:4.1.2")
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -60,6 +60,22 @@ allprojects {
         maven {
            // react-native-background-fetch
            url("${project(':react-native-background-fetch').projectDir}/libs")
+        }
+    }
+}
+
+tasks.whenTaskAdded { task ->
+    if (task.name == 'bundleReleaseJsAndAssets') {
+        task.dependsOn(':hugo-rsa-react-native:compileReleaseAidl')
+    }
+}
+
+allprojects {
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "17"
+            // 忽略由于 SDK 升级导致的空安全类型推导错误
+            freeCompilerArgs += ["-Xskip-prerelease-check", "-Xallow-unstable-dependencies", "-Xno-call-assertions", "-Xno-receiver-assertions"]
         }
     }
 }

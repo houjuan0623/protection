@@ -29,6 +29,7 @@
     "react-native": "0.68.2",
     "react-native-amap-geolocation": "./local_modules/react-native-amap-geolocation",
     "react-native-amap3d": "./local_modules/react-native-amap3d",
+    "hugo-rsa-react-native": "./local_modules/hugo-rsa-react-native",
     "react-native-background-fetch": "^4.2.1",
     "react-native-background-timer": "^2.4.1",
     "react-native-blob-util": "^0.19.1",

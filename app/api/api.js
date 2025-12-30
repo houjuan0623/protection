@@ -11,10 +11,10 @@ export const HEADERS_FORM = {
   'Content-Type': 'application/x-www-form-urlencoded',
 };
 
-const baseUrl = 'https://stga.kingduns.com:40002';
+// const baseUrl = 'https://stga.kingduns.com:40002';
 // const baseUrl = 'https://gadc.kingduns.com:40002' // 外网  164
 // const baseUrl = 'http://172.20.20.159:20001' // 外网对应的内网ip
-// const baseUrl = 'http://172.18.20.101:20001' // 内网测试ip
+const baseUrl = 'http://218.28.193.209:20001';
 
 export const UPLOAD_BASE_URL = baseUrl + '/microsys'; // 外网ip
 // export const UPLOAD_BASE_URL = 'http://172.18.20.185:20002'; // 内网测试ip

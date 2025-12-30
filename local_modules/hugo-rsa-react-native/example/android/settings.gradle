@@ -1,0 +1,5 @@
+rootProject.name = 'example'
+include ':hugo-rsa-react-native'
+project(':hugo-rsa-react-native').projectDir = new File(rootProject.projectDir, '../node_modules/hugo-rsa-react-native/android')
+apply from: file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesSettingsGradle(settings)
+include ':app'
